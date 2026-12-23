@@ -3,2309 +3,1179 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AgentForge Pro — Astra-grade 3D engineering team</title>
+<title>AgentForge</title>
 <style>
-:root{--bg:#070a0f;--pnl:#11161f;--pnl2:#171d29;--pnl3:#1e2532;--bd:#242c3b;--bd2:#333d50;
---tx:#e6edf3;--mu:#7d8798;--ac:#4c8dff;--ac2:#7aa2ff;--ok:#3fb950;--er:#f85149;--wn:#d29922;
---pu:#a371f7;--cy:#22d3a6}
+:root{--bg:#080b10;--p:#11161f;--p2:#171d29;--bd:#242c3b;--tx:#e6edf3;
+--mu:#7d8798;--ac:#4c8dff;--ok:#3fb950;--er:#f85149;--wn:#d29922;--pu:#a371f7}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.5 ui-sans-serif,system-ui,-apple-system,sans-serif;min-height:100vh}
-header{padding:12px 20px;border-bottom:1px solid var(--bd);background:var(--pnl);
-display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:30}
-header h1{margin:0;font-size:16px;display:flex;gap:8px;align-items:center}
-header small{color:var(--mu);font-weight:400;font-size:11px;margin-left:6px}
-.tabs{background:var(--pnl);border-bottom:1px solid var(--bd);display:flex;gap:2px;padding:0 20px;overflow-x:auto}
-.tabs button{background:transparent;border:0;border-bottom:2px solid transparent;color:var(--mu);
-padding:10px 16px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap}
-.tabs button:hover{color:var(--tx)}
-.tabs button.on{color:var(--ac);border-bottom-color:var(--ac)}
-main{max-width:1200px;margin:0 auto;padding:16px}
-.tabcontent{display:none}
-.tabcontent.on{display:block}
-.pnl{background:var(--pnl);border:1px solid var(--bd);border-radius:10px;padding:14px;margin-bottom:12px}
-.pnl h2{margin:0 0 10px;font-size:12px;letter-spacing:.7px;text-transform:uppercase;color:var(--mu);font-weight:600}
-.pnl h3{margin:14px 0 8px;font-size:12px;letter-spacing:.5px;color:var(--mu);font-weight:600}
-label{display:block;font-size:11px;color:var(--mu);margin:8px 0 3px}
-input,textarea,select{width:100%;background:var(--bg);color:var(--tx);border:1px solid var(--bd);
+body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.5 system-ui,-apple-system,sans-serif}
+header{padding:12px 20px;border-bottom:1px solid var(--bd);background:var(--p);
+display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
+header h1{margin:0;font-size:16px}
+main{max-width:1100px;margin:0 auto;padding:16px;display:grid;gap:12px}
+.pnl{background:var(--p);border:1px solid var(--bd);border-radius:10px;padding:14px}
+.pnl h2{margin:0 0 10px;font-size:12px;letter-spacing:.6px;text-transform:uppercase;
+color:var(--mu);font-weight:600}
+label{display:block;font-size:11px;color:var(--mu);margin:6px 0 3px}
+input,textarea{width:100%;background:var(--bg);color:var(--tx);border:1px solid var(--bd);
 border-radius:6px;padding:7px 9px;font:inherit;font-size:12.5px;outline:none}
-input:focus,textarea:focus,select:focus{border-color:var(--ac)}
-textarea{min-height:56px;resize:vertical;font-family:inherit}
+input:focus,textarea:focus{border-color:var(--ac)}
+textarea{min-height:60px;resize:vertical}
 button{background:var(--ac);color:#00122e;border:0;border-radius:6px;padding:8px 14px;
-font-weight:700;font-size:12.5px;cursor:pointer;transition:opacity .15s}
-button:hover:not(:disabled){opacity:.88}
+font-weight:700;font-size:12.5px;cursor:pointer}
+button:hover{opacity:.88}
 button:disabled{opacity:.4;cursor:not-allowed}
 button.gh{background:transparent;color:var(--tx);border:1px solid var(--bd);font-weight:500}
-button.gh:hover:not(:disabled){background:var(--pnl2)}
-button.sm{padding:5px 10px;font-size:11px}
-button.big{padding:11px 24px;font-size:13.5px}
+button.gh:hover{background:var(--p2)}
 button.danger{background:transparent;color:var(--er);border:1px solid var(--er);font-weight:500}
 .row{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
-.badge{padding:2px 8px;border-radius:9px;font-size:10px;background:var(--bd);color:var(--mu);
-text-transform:uppercase;letter-spacing:.4px}
+.badge{padding:2px 8px;border-radius:9px;font-size:10px;background:var(--bd);
+color:var(--mu);text-transform:uppercase;letter-spacing:.4px;font-weight:600}
 .badge.ok{background:rgba(63,185,80,.16);color:var(--ok)}
 .badge.er{background:rgba(248,81,73,.16);color:var(--er)}
-.badge.rn{background:rgba(76,141,255,.16);color:var(--ac)}
-.badge.wn{background:rgba(210,153,34,.16);color:var(--wn)}
-.badge.pu{background:rgba(163,113,247,.16);color:var(--pu)}
-.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}
-.pcard{background:var(--pnl2);border:1px solid var(--bd);border-radius:8px;padding:9px}
-.pcard .ph{display:flex;align-items:center;gap:6px;margin-bottom:6px;font-size:12.5px;font-weight:600}
-.pcard .ph .em{font-size:15px}
-.pcard .ph .t{margin-left:auto;font-size:9.5px;padding:1px 6px;border-radius:7px;background:var(--bd);color:var(--mu);font-weight:500}
-.pcard .ph .t.hi{background:rgba(163,113,247,.2);color:var(--pu)}
-.pcard .ph .t.lo{background:rgba(63,185,80,.2);color:var(--ok)}
+.badge.run{background:rgba(76,141,255,.16);color:var(--ac)}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px}
+.pcard{background:var(--p2);border:1px solid var(--bd);border-radius:8px;padding:9px}
+.pcard .pn{font-size:12.5px;font-weight:600;margin-bottom:6px}
 .pcard input{font-size:11px;padding:5px 7px;margin-bottom:4px}
-.pcard .dot{width:6px;height:6px;border-radius:50%;background:var(--bd)}
-.pcard .dot.on{background:var(--ok);box-shadow:0 0 6px var(--ok)}
-.route{display:grid;grid-template-columns:110px 1fr;gap:6px 10px;align-items:center;margin-top:6px}
-.route span{font-size:11.5px;color:var(--mu)}
-.stages{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:10px}
-.stg{flex:1;min-width:78px;background:var(--pnl2);border:1px solid var(--bd);border-radius:6px;
-padding:6px 7px;font-size:10.5px;color:var(--mu);text-align:center;transition:.2s}
-.stg.rn{border-color:var(--ac);color:var(--ac);background:rgba(76,141,255,.08)}
-.stg.ok{border-color:var(--ok);color:var(--ok);background:rgba(63,185,80,.07)}
-.stg.er{border-color:var(--er);color:var(--er);background:rgba(248,81,73,.07)}
 .chat{background:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:10px;
-max-height:380px;overflow-y:auto;display:flex;flex-direction:column;gap:5px}
-.msg{display:flex;gap:7px;padding:5px 7px;border-radius:6px;background:var(--pnl2);font-size:12px}
-.msg .w{flex-shrink:0;font-weight:700;font-size:10.5px;padding:2px 7px;border-radius:7px;background:var(--bd);height:fit-content}
-.msg .w.anthropic{background:rgba(163,113,247,.25);color:#c9a9ff}
-.msg .w.openai{background:rgba(76,141,255,.25);color:#8fbaff}
-.msg .w.deepseek{background:rgba(63,185,80,.25);color:#7ddb8f}
-.msg .w.gemini{background:rgba(210,153,34,.25);color:#e3b855}
-.msg .w.groq,.msg .w.cerebras,.msg .w.openrouter{background:rgba(125,135,152,.25);color:#c0c8d4}
-.msg .w.system{background:rgba(248,81,73,.2);color:#ff8f86}
-.msg .w.user{background:rgba(76,141,255,.45);color:#fff}
-.msg .x{flex:1;white-space:pre-wrap;word-break:break-word;font:11.5px/1.45 ui-monospace,monospace}
-.msg .x.ok{color:var(--ok)}.msg .x.er{color:var(--er)}.msg .x.mu{color:var(--mu)}
+max-height:340px;overflow-y:auto;display:flex;flex-direction:column;gap:5px}
+.msg{display:flex;gap:7px;padding:5px 7px;border-radius:6px;background:var(--p2);font-size:12px}
+.msg .who{flex-shrink:0;font-weight:700;font-size:10.5px;padding:2px 7px;
+border-radius:7px;background:var(--bd);height:fit-content}
+.msg .who.user{background:rgba(76,141,255,.45);color:#fff}
+.msg .who.system{background:rgba(248,81,73,.2);color:#ff8f86}
+.msg .txt{flex:1;white-space:pre-wrap;word-break:break-word;
+font:11.5px/1.45 ui-monospace,monospace}
+.msg .txt.ok{color:var(--ok)}
+.msg .txt.err{color:var(--er)}
+.bar{height:3px;background:var(--p2);border-radius:2px;overflow:hidden;margin-top:7px}
+.bar i{display:block;height:100%;width:0;background:var(--ac);transition:width .25s}
 .files{display:flex;flex-direction:column;gap:5px;max-height:340px;overflow-y:auto}
-.f{background:var(--pnl2);border:1px solid var(--bd);border-radius:6px;overflow:hidden}
+.f{background:var(--p2);border:1px solid var(--bd);border-radius:6px}
 .f summary{padding:7px 10px;cursor:pointer;font:11.5px ui-monospace,monospace;
 display:flex;justify-content:space-between;align-items:center;gap:8px}
-.f summary .p{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.f summary .sz{color:var(--mu);font-size:10.5px}
-.f summary .acts{display:flex;gap:4px}
-.f summary .acts button{padding:2px 6px;font-size:10px;border-radius:4px}
 .f pre{margin:0;padding:10px;border-top:1px solid var(--bd);background:var(--bg);
-overflow:auto;max-height:340px;font:11px/1.45 ui-monospace,monospace}
-.ex{font-size:11px;padding:4px 9px;background:var(--pnl2);border:1px solid var(--bd);
-border-radius:11px;cursor:pointer;color:var(--mu)}
-.ex:hover{border-color:var(--ac);color:var(--ac)}
-.rad{display:flex;gap:16px;flex-wrap:wrap;margin:8px 0}
-.rad label{display:flex;align-items:center;gap:5px;margin:0;color:var(--tx);font-size:12.5px;cursor:pointer}
-.rad input{width:auto}
-.bar{height:3px;background:var(--pnl2);border-radius:2px;overflow:hidden;margin-top:7px}
-.bar i{display:block;height:100%;width:0;background:var(--ac);transition:width .25s}
-.hint{font-size:10.5px;color:var(--mu)}
-.hide{display:none}
-.preset-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px;margin:8px 0}
-.preset{background:var(--pnl2);border:1px solid var(--bd);border-radius:8px;padding:10px;cursor:pointer;transition:.15s}
-.preset:hover{border-color:var(--ac)}
-.preset.on{border-color:var(--ac);background:rgba(76,141,255,.08)}
-.preset .t{font-weight:600;font-size:12px;margin-bottom:3px;display:flex;align-items:center;gap:5px}
-.preset .d{font-size:10.5px;color:var(--mu);line-height:1.4}
-.preset .feats{margin-top:5px;display:flex;gap:3px;flex-wrap:wrap}
-.preset .feats span{font-size:9px;padding:1px 5px;border-radius:8px;background:var(--bd);color:var(--mu)}
-.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-top:8px}
-.stat-card{background:var(--pnl2);border:1px solid var(--bd);border-radius:6px;padding:8px 10px}
-.stat-card .v{font-size:16px;font-weight:700;color:var(--ac)}
-.stat-card .l{font-size:10px;color:var(--mu);text-transform:uppercase;letter-spacing:.4px}
-.cat-head{font-size:11px;color:var(--mu);text-transform:uppercase;letter-spacing:.5px;
-margin:14px 0 6px;font-weight:600}
-.cat-head:first-child{margin-top:0}
-.prompt-item{background:var(--pnl2);border:1px solid var(--bd);border-radius:6px;padding:9px 11px;
-margin-bottom:5px;cursor:pointer;font-size:12px;line-height:1.4;transition:.15s}
-.prompt-item:hover{border-color:var(--ac);background:rgba(76,141,255,.06)}
-.prompt-item .t{font-weight:600;margin-bottom:2px}
-.prompt-item .d{font-size:11px;color:var(--mu)}
+overflow:auto;max-height:300px;font:11px/1.45 ui-monospace,monospace}
+.sz{color:var(--mu);font-size:10.5px}
+.proc{background:var(--p2);border:1px solid var(--bd);border-radius:8px;padding:12px;margin-bottom:8px}
+.proc-head{display:flex;justify-content:space-between;gap:10px;margin-bottom:8px;flex-wrap:wrap}
+.proc-name{font-weight:700;font-size:13px;margin-bottom:2px}
+.proc-task{font-size:11px;color:var(--mu);line-height:1.4;
+overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.proc-actions{display:flex;gap:5px;flex-shrink:0}
+.proc-actions button{padding:4px 10px;font-size:11px;border-radius:5px}
+.proc-meta{display:flex;gap:14px;flex-wrap:wrap;font-size:11px;color:var(--mu);margin-bottom:8px}
+.proc-meta b{color:var(--tx);font-family:ui-monospace,monospace}
+.proc-error{background:rgba(248,81,73,.08);border:1px solid rgba(248,81,73,.3);
+border-radius:6px;padding:8px 10px;font-size:11.5px;color:var(--er);margin-top:8px}
 .empty{color:var(--mu);font-size:12px;text-align:center;padding:20px;font-style:italic}
-
-/* Drop zone */
-.dropzone{border:2px dashed var(--bd);border-radius:8px;padding:22px 16px;text-align:center;
-cursor:pointer;transition:.15s;background:var(--pnl2)}
-.dropzone:hover,.dropzone.drag{border-color:var(--ac);background:rgba(76,141,255,.06)}
-.dropzone .dz-title{font-size:13px;font-weight:600;margin-bottom:4px}
-.dropzone .dz-hint{font-size:11px;color:var(--mu)}
-
-/* Material items */
-.mat-list{display:flex;flex-direction:column;gap:5px;margin-top:9px;max-height:280px;overflow-y:auto}
-.mat-item{background:var(--pnl2);border:1px solid var(--bd);border-radius:6px;padding:7px 9px;
-display:flex;align-items:center;gap:9px}
-.mat-item .icon{font-size:16px;width:24px;text-align:center;flex-shrink:0}
-.mat-item .info{flex:1;min-width:0}
-.mat-item .name{font-size:11.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.mat-item .meta{font-size:10px;color:var(--mu);display:flex;gap:8px;flex-wrap:wrap}
-.mat-item .preview{width:44px;height:44px;border-radius:4px;object-fit:cover;background:var(--bg);flex-shrink:0}
-.mat-item .preview.audio{width:auto;height:auto;background:none}
-.mat-item .preview.video{width:64px;height:44px}
-.mat-item .acts{display:flex;gap:4px;flex-shrink:0}
-.mat-item .acts button{padding:3px 6px;font-size:10px;border-radius:4px}
-.mat-cat{font-size:9px;padding:1px 6px;border-radius:8px;background:var(--bd);color:var(--mu);
-text-transform:uppercase;letter-spacing:.4px}
-.mat-cat.audio{background:rgba(163,113,247,.2);color:var(--pu)}
-.mat-cat.video{background:rgba(248,81,73,.2);color:var(--er)}
-.mat-cat.image{background:rgba(76,141,255,.2);color:var(--ac)}
-.mat-cat.document{background:rgba(63,185,80,.2);color:var(--ok)}
-.mat-cat.code{background:rgba(34,211,166,.2);color:var(--cy)}
-.mat-cat.\33d,.mat-cat.three-d{background:rgba(210,153,34,.2);color:var(--wn)}
-
-/* Process cards */
-.proc-item{background:var(--pnl2);border:1px solid var(--bd);border-radius:8px;
-padding:12px;margin-bottom:8px}
-.proc-item.running{border-color:var(--ac);box-shadow:0 0 0 1px rgba(76,141,255,.25)}
-.proc-item.failed{border-color:var(--er)}
-.proc-item.complete{border-color:var(--ok)}
-.proc-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:8px}
-.proc-head .name{font-weight:700;font-size:13px;margin-bottom:2px}
-.proc-head .task{font-size:11px;color:var(--mu);line-height:1.4;
-overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
-.proc-head .actions{display:flex;gap:5px;flex-shrink:0;flex-wrap:wrap;justify-content:flex-end}
-.proc-badges{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:8px}
-.proc-stages{display:flex;gap:3px;flex-wrap:wrap;margin-bottom:8px}
-.proc-stage{flex:1;min-width:60px;background:var(--bg);border:1px solid var(--bd);border-radius:4px;
-padding:4px 5px;font-size:9.5px;color:var(--mu);text-align:center}
-.proc-stage.rn{border-color:var(--ac);color:var(--ac)}
-.proc-stage.ok{border-color:var(--ok);color:var(--ok)}
-.proc-stage.er{border-color:var(--er);color:var(--er)}
-.proc-meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:6px;margin-bottom:8px}
-.proc-meta .m{background:var(--bg);border:1px solid var(--bd);border-radius:4px;padding:5px 7px}
-.proc-meta .m .l{font-size:9px;color:var(--mu);text-transform:uppercase;letter-spacing:.3px}
-.proc-meta .m .v{font-size:11.5px;font-weight:600;font-family:ui-monospace,monospace}
-.proc-detail{margin-top:8px}
-.proc-detail summary{font-size:11px;color:var(--mu);cursor:pointer;padding:4px 0}
-.proc-detail .file-list{max-height:280px;overflow-y:auto;background:var(--bg);
-border:1px solid var(--bd);border-radius:6px;padding:6px;margin-top:6px}
-.proc-detail .file-list .f{margin-bottom:4px}
-.proc-detail pre{font-size:10.5px;max-height:280px}
-.handoff-hint{background:rgba(76,141,255,.06);border:1px solid rgba(76,141,255,.25);
-border-radius:6px;padding:8px 10px;font-size:11px;color:var(--mu);margin-top:8px;line-height:1.5}
-.handoff-hint b{color:var(--ac)}
-
-@media(max-width:700px){main{padding:10px}.pnl{padding:10px}.tabs{padding:0 10px}
-.proc-head{flex-direction:column}.proc-head .actions{justify-content:flex-start}}
+.hint{font-size:10.5px;color:var(--mu)}
+.rad{display:flex;gap:16px;flex-wrap:wrap;margin:8px 0}
+.rad label{display:flex;align-items:center;gap:5px;margin:0;color:var(--tx);
+font-size:12.5px;cursor:pointer}
+.rad input{width:auto}
+@media(max-width:600px){main{padding:10px}.proc-head{flex-direction:column}}
 </style>
 </head>
 <body>
+
 <header>
-  <h1>⚡ AgentForge <small>pro · full edition</small></h1>
-  <span class="badge" id="stat">idle</span>
+  <h1>⚡ AgentForge</h1>
+  <span id="stat" class="badge">idle</span>
 </header>
-<div class="tabs">
-  <button class="tab on" data-tab="build">⚡ Build</button>
-  <button class="tab" data-tab="processes">🔍 Processes</button>
-  <button class="tab" data-tab="history">📚 History</button>
-  <button class="tab" data-tab="prompts">💡 Prompts</button>
-  <button class="tab" data-tab="settings">⚙ Settings</button>
-</div>
+
 <main>
 
-<!-- ═══════════════ BUILD TAB ═══════════════ -->
-<section class="tabcontent on" id="tc-build">
-  <div class="pnl">
-    <h2>1 · What should we build?</h2>
-    <textarea id="task" placeholder="Describe the product as a designer would, not as a coder. e.g. 'A scroll-driven launch site for a concept electric motorcycle: bike assembles from parts as you scroll, camera orbits headlight, ends in exploded parts diagram with specs.'"></textarea>
-    <div class="row" id="exs" style="margin-top:7px"></div>
+<section class="pnl">
+  <h2>1 · API keys</h2>
+  <div class="pgrid" id="pool"></div>
+  <div class="row" style="margin-top:9px">
+    <button class="gh" onclick="saveKeys()">💾 Save</button>
+    <button class="gh" onclick="testAll()">🧪 Test</button>
   </div>
-
-  <div class="pnl">
-    <h2>2 · Materials <span class="badge" id="matCount">0/50</span></h2>
-    <p class="hint" style="margin:0 0 10px">Drop files here — audio, video, images, docs, code, 3D models, archives. The AI reads their contents and uses them in the brief.</p>
-    <div class="dropzone" id="dropzone">
-      <div class="dz-title">📎 Drop files or click to browse</div>
-      <div class="dz-hint">Max 50 files · any type · text files fully read, images thumbnailed, audio/video metadata extracted</div>
-    </div>
-    <input type="file" id="fileInput" multiple class="hide">
-    <div class="mat-list" id="matList"></div>
-  </div>
-
-  <div class="pnl">
-    <h2>3 · Scene preset <span class="hint">— injects the right 3D infrastructure (zero AI tokens)</span></h2>
-    <div class="preset-grid" id="presets"></div>
-    <h3>Target</h3>
-    <div class="rad">
-      <label><input type="radio" name="tgt" value="single" checked> 🌐 3D site · single HTML</label>
-      <label><input type="radio" name="tgt" value="vite"> ⚛️ React + Three Fiber</label>
-      <label><input type="radio" name="tgt" value="android"> 📱 Android Compose</label>
-    </div>
-    <h3>Quality</h3>
-    <div class="rad">
-      <label><input type="radio" name="mode" value="draft"> Prototype</label>
-      <label><input type="radio" name="mode" value="pro" checked> Professional</label>
-      <label><input type="radio" name="mode" value="show"> Astra-grade</label>
-    </div>
-    <div class="row" style="margin-top:10px">
-      <button class="big" id="go" onclick="run()">▶ Run engineering pipeline</button>
-      <span class="hint" id="ptxt"></span>
-    </div>
-    <div class="bar"><i id="pbar"></i></div>
-  </div>
-
-  <div class="pnl">
-    <h2>4 · Team activity</h2>
-    <div class="stages" id="stages"></div>
-    <div class="chat" id="chat"></div>
-  </div>
-
-  <div class="pnl hide" id="out">
-    <h2>5 · Deliverables</h2>
-    <div class="row" style="margin-bottom:9px">
-      <button id="bz" onclick="zipIt()">⬇ ZIP folder</button>
-      <button class="gh" id="bh" onclick="htmlIt()">⬇ Single HTML</button>
-      <button class="gh" id="bp" onclick="prevIt()">👁 Open preview</button>
-      <button class="gh" onclick="copyAll()">📋 Copy all</button>
-      <button class="gh" onclick="saveBuild()">💾 Save to history</button>
-    </div>
-    <div class="stat-grid" id="stats"></div>
-    <div class="files" id="fl" style="margin-top:10px"></div>
-    <details style="margin-top:10px">
-      <summary style="cursor:pointer;font-size:11.5px;color:var(--mu)">🚀 Push to GitHub (auto-builds APK / deploys Pages)</summary>
-      <label>Token (scope: repo)</label><input id="gt" type="password" placeholder="ghp_…">
-      <label>Repo name</label><input id="gr" placeholder="my-product">
-      <button class="gh" onclick="push()" style="margin-top:7px">📤 Push</button>
-    </details>
-  </div>
+  <span class="hint">Get free keys: OpenRouter (openrouter.ai/keys), Groq (console.groq.com/keys),
+  Gemini (aistudio.google.com/apikey), Cerebras. One key is enough to start.</span>
 </section>
 
-<!-- ═══════════════ PROCESSES TAB ═══════════════ -->
-<section class="tabcontent" id="tc-processes">
-  <div class="pnl">
-    <h2>Running & completed processes</h2>
-    <div class="row" style="margin-bottom:10px">
-      <button class="gh sm" onclick="renderProcesses()">🔄 Refresh</button>
-      <button class="gh sm" onclick="clearProcesses()">🗑 Clear completed</button>
-      <span class="hint">Each run is tracked live with per-stage timing, models, tokens, and full file output.</span>
-    </div>
-    <div class="handoff-hint" style="margin-bottom:10px">
-      <b>💡 Handoff:</b> click <b>Copy for handoff</b> on any process to get a markdown bundle containing the task, brief, file plan, every generated file, and known defects. Paste it into Claude / ChatGPT / another AI to continue the build if tokens run out.
-    </div>
-    <div id="procList"><div class="empty">No processes yet. Run a build to see it here.</div></div>
+<section class="pnl">
+  <h2>2 · What to build</h2>
+  <textarea id="task" placeholder="Describe the product as a designer would. e.g. 'A scroll-driven launch site for a concept electric motorcycle: the bike assembles from parts as you scroll, camera orbits the headlight.'"></textarea>
+  <div class="rad">
+    <label><input type="radio" name="tgt" value="single" checked> 🌐 Single HTML 3D site</label>
+    <label><input type="radio" name="tgt" value="vite"> ⚛️ React + Three Fiber + Vite</label>
   </div>
+  <div class="row">
+    <button id="go" onclick="run()">▶ Build</button>
+    <span class="hint" id="ptxt"></span>
+  </div>
+  <div class="bar"><i id="pbar"></i></div>
 </section>
 
-<!-- ═══════════════ HISTORY TAB ═══════════════ -->
-<section class="tabcontent" id="tc-history">
-  <div class="pnl">
-    <h2>Saved builds</h2>
-    <div class="row" style="margin-bottom:10px">
-      <button class="gh sm" onclick="loadHistory()">🔄 Refresh</button>
-      <button class="gh sm" onclick="clearHistory()">🗑 Clear all</button>
-      <span class="hint">Last 10 builds kept in your browser's localStorage.</span>
-    </div>
-    <div id="histList"><div class="empty">No saved builds yet. Run a build and click "Save to history".</div></div>
-  </div>
+<section class="pnl">
+  <h2>3 · Activity</h2>
+  <div class="chat" id="chat"></div>
 </section>
 
-<!-- ═══════════════ PROMPTS TAB ═══════════════ -->
-<section class="tabcontent" id="tc-prompts">
-  <div class="pnl">
-    <h2>Prompt library</h2>
-    <p class="hint" style="margin:0 0 10px">Curated briefs that consistently produce impressive output. Click any to load it into the Build tab.</p>
-    <div id="promptsList"></div>
+<section class="pnl" id="out" style="display:none">
+  <h2>4 · Files</h2>
+  <div class="row" style="margin-bottom:9px">
+    <button onclick="zipIt()">⬇ ZIP folder</button>
+    <button class="gh" onclick="htmlIt()">⬇ Single HTML</button>
   </div>
+  <div class="files" id="fl"></div>
 </section>
 
-<!-- ═══════════════ SETTINGS TAB ═══════════════ -->
-<section class="tabcontent" id="tc-settings">
-  <div class="pnl">
-    <h2>Model pool</h2>
-    <div class="pgrid" id="pool"></div>
-    <div class="row" style="margin-top:9px">
-      <button class="gh" onclick="saveKeys()">💾 Save keys</button>
-      <button class="gh" onclick="testAll()">🧪 Test all</button>
-      <button class="gh" onclick="wipe()">🗑 Reset</button>
-      <span class="hint">Keys stay in your browser. Free: OpenRouter, Groq, Cerebras, Gemini, DeepSeek.</span>
-    </div>
-
-    <h2 style="margin-top:14px">Role routing</h2>
-    <div class="route" id="route"></div>
-    <span class="hint">Planner = Claude/OpenAI · Builder = Cerebras/Groq/Qwen3-Coder · Reviewer = Claude · Fixer = Groq/Cerebras.</span>
-
-    <h2 style="margin-top:14px">Token accounting</h2>
-    <div class="stat-grid" id="tokStats"></div>
-    <span class="hint">Rough estimates — actual counts depend on the provider's tokenizer.</span>
-  </div>
+<section class="pnl">
+  <h2>5 · Processes</h2>
+  <span class="hint" style="display:block;margin-bottom:9px">
+    Every build is tracked here. Click "Copy handoff" to get a markdown bundle
+    (task + brief + plan + all files) you can paste into any AI to continue if tokens run out.
+  </span>
+  <div id="procs"><div class="empty">No processes yet</div></div>
 </section>
 
 </main>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script>
-/* ═══════════════════════════════════════════════════════════
-   1 · MODEL POOL
-   ═══════════════════════════════════════════════════════════ */
-const P = {
-  anthropic:{n:'Claude',e:'🧠',k:'anthropic',hint:'sk-ant-…',t:'hi',
-    m:['claude-sonnet-4-20250514','claude-3-7-sonnet-latest','claude-3-5-haiku-latest']},
-  openai:{n:'OpenAI',e:'🤖',k:'openai',hint:'sk-…',t:'hi',
-    m:['gpt-4.1-mini','gpt-4o-mini','o4-mini']},
-  deepseek:{n:'DeepSeek',e:'🔧',k:'openai',base:'https://api.deepseek.com',hint:'sk-…',t:'mid',
-    m:['deepseek-chat','deepseek-reasoner']},
-  gemini:{n:'Gemini',e:'⚡',k:'gemini',hint:'AIza…',t:'mid',
-    m:['gemini-2.5-flash','gemini-2.0-flash','gemini-2.5-pro']},
-  groq:{n:'Groq',e:'🚀',k:'openai',base:'https://api.groq.com/openai/v1',hint:'gsk_…',t:'lo',
-    m:['openai/gpt-oss-120b','moonshotai/kimi-k2-instruct','meta-llama/llama-4-maverick-17b-128e-instruct']},
-  cerebras:{n:'Cerebras',e:'💨',k:'openai',base:'https://api.cerebras.ai/v1',hint:'csk-…',t:'lo',
-    m:['gpt-oss-120b','qwen-3-coder-480b']},
-  openrouter:{n:'OpenRouter',e:'🔀',k:'openai',base:'https://openrouter.ai/api/v1',hint:'sk-or-…',t:'lo',
-    m:['qwen/qwen3-coder:free','deepseek/deepseek-chat-v3-0324:free','z-ai/glm-4.5-air:free',
-       'minimax/minimax-m3.1-flash:free','nvidia/nemotron-3-ultra-550b-a55b:free','cohere/north-mini-code:free']}
-};
-const ROLES=['planner','builder','reviewer','fixer'];
-const ROLE_NAME={planner:'🧭 Planner',builder:'🔨 Builder',reviewer:'🧪 Reviewer',fixer:'🩹 Fixer'};
-const ROLE_LADDER={
-  planner:['anthropic','openai','openrouter','deepseek','gemini','groq','cerebras'],
-  builder:['cerebras','groq','openrouter','deepseek','gemini','openai','anthropic'],
-  reviewer:['anthropic','openai','openrouter','deepseek','gemini','groq'],
-  fixer:['groq','cerebras','deepseek','openrouter','gemini','openai','anthropic']
-};
+'use strict';
 
 /* ═══════════════════════════════════════════════════════════
-   2 · SCENE PRESETS
+   PROVIDERS
    ═══════════════════════════════════════════════════════════ */
-const PRESETS = {
-  auto:{n:'Auto',e:'🎲',d:'Let the planner choose.',features:[]},
-  scroll:{n:'Scroll story',e:'📜',d:'Cinematic scroll-driven journey with GSAP choreography.',
-    features:['scroll-choreography','post-processing','particles','shaders','camera-rig']},
-  world:{n:'Procedural world',e:'🌍',d:'Fully procedural terrain, sky, weather — no external assets.',
-    features:['procedural-geometry','terrain','textures','particles','post-processing','camera-rig']},
-  configurator:{n:'3D configurator',e:'🎨',d:'Interactive product: raycasting, material swaps, camera rig.',
-    features:['raycasting','material-switching','camera-rig','post-processing','ui-overlay']},
-  portfolio:{n:'3D portfolio',e:'💼',d:'Hero scene + project gallery, ambient motion.',
-    features:['scroll-choreography','post-processing','particles','camera-rig','ui-overlay']},
-  product:{n:'Product launch',e:'🚀',d:'Hero product, scroll sections, specs overlay, CTA.',
-    features:['scroll-choreography','post-processing','particles','camera-rig','ui-overlay']},
-  physics:{n:'Physics playground',e:'⚛️',d:'Verlet physics, springs, collisions, gravity.',
-    features:['physics','particles','post-processing','camera-rig']},
-  audio:{n:'Audio-reactive',e:'🎵',d:'Music-driven visualizations with real FFT.',
-    features:['audio','shaders','particles','post-processing','camera-rig']},
-  terrain:{n:'Infinite terrain',e:'🏔️',d:'Procedural terrain you can fly over.',
-    features:['terrain','textures','shaders','camera-rig','post-processing']},
-  shader:{n:'Shader art',e:'✨',d:'Pure fragment shader visuals, mouse-reactive.',
-    features:['shaders','post-processing','ui-overlay']},
-  gallery:{n:'3D gallery',e:'🖼️',d:'Spatial gallery of images/models you can walk through.',
-    features:['raycasting','camera-rig','post-processing','textures']},
-  game:{n:'Isometric mini-game',e:'🎮',d:'Playable isometric experience with physics.',
-    features:['physics','camera-rig','ui-overlay','particles']}
+var P = {
+  anthropic:{n:'Claude',e:'🧠',k:'anthropic',hint:'sk-ant-…',
+    m:['claude-sonnet-4-20250514','claude-3-5-haiku-latest']},
+  openai:{n:'OpenAI',e:'🤖',k:'openai',hint:'sk-…',
+    m:['gpt-4.1-mini','gpt-4o-mini']},
+  deepseek:{n:'DeepSeek',e:'🔧',k:'openai',base:'https://api.deepseek.com',hint:'sk-…',
+    m:['deepseek-chat']},
+  gemini:{n:'Gemini',e:'⚡',k:'gemini',hint:'AIza…',
+    m:['gemini-2.5-flash','gemini-2.0-flash']},
+  groq:{n:'Groq',e:'🚀',k:'openai',base:'https://api.groq.com/openai/v1',hint:'gsk_…',
+    m:['openai/gpt-oss-120b','llama-3.3-70b-versatile']},
+  cerebras:{n:'Cerebras',e:'💨',k:'openai',base:'https://api.cerebras.ai/v1',hint:'csk-…',
+    m:['gpt-oss-120b']},
+  openrouter:{n:'OpenRouter',e:'🔀',k:'openai',base:'https://openrouter.ai/api/v1',hint:'sk-or-…',
+    m:['qwen/qwen3-coder:free','deepseek/deepseek-chat-v3-0324:free','z-ai/glm-4.5-air:free']}
 };
 
-const EXAMPLES = {
-  single:[
-    'A scroll-driven launch site for a concept electric motorcycle: bike assembles from parts as you scroll, camera orbits headlight, ends in exploded parts diagram',
-    'A procedural underwater world with volumetrics, caustics, fish schools, and a depth HUD that changes as you scroll',
-    'A 3D portfolio hero with a particle nebula that reacts to cursor velocity and a glass-morphism project grid',
-    'An audio-reactive visualizer that turns any song into a pulsing geometric landscape'
-  ],
-  vite:[
-    'A SaaS product page with a scroll-pinned 3D dashboard that rotates and highlights features',
-    'A 3D e-commerce configurator for a sneaker: rotate, colour-swap, add to cart, specs panel',
-    'A cinematic landing page for an AI startup with a procedural neural-network crystal'
-  ],
-  android:[
-    'A habit tracker with a 3D-style animated week heatmap using Compose Canvas',
-    'An expense tracker with animated category charts and monthly reports',
-    'A pomodoro timer with a breathing 3D orb and sound cues'
-  ]
+var ROLE_LADDER = {
+  planner:  ['anthropic','openai','openrouter','deepseek','gemini','groq','cerebras'],
+  builder:  ['cerebras','groq','openrouter','deepseek','gemini','openai','anthropic'],
+  reviewer: ['anthropic','openai','openrouter','deepseek','gemini','groq'],
+  fixer:    ['groq','cerebras','deepseek','openrouter','gemini','openai','anthropic']
 };
 
 /* ═══════════════════════════════════════════════════════════
-   3 · PROMPT LIBRARY
+   STATE
    ═══════════════════════════════════════════════════════════ */
-const PROMPTS = {
-  'Hero / landing':[
-    {t:'Electric motorcycle launch',d:'Scroll-driven assembly with parts diagram finale',
-     p:'A scroll-driven launch site for a concept electric motorcycle: the bike assembles from parts as you scroll, camera orbits the headlight, ends in an exploded parts diagram with specs overlay'},
-    {t:'AI startup hero',d:'Procedural neural crystal, mouse-reactive, dark theme',
-     p:'A cinematic landing page for an AI startup: a procedural crystal made of connected nodes floats in a dark void, reacts to mouse movement with a subtle rotation, headline fades in on scroll'},
-    {t:'Sneaker reveal',d:'3D sneaker with rotating light rig and colourway switcher',
-     p:'A product reveal page for a premium sneaker: the shoe floats in a studio environment with a rotating light rig, three colourways can be switched, price and specs fade in on scroll'}
-  ],
-  'E-commerce / configurator':[
-    {t:'Watch configurator',d:'Metal/leather bands, dial colour, engravings',
-     p:'A 3D watch configurator: rotate the watch, swap between 3 metal finishes and 4 leather bands, change the dial colour, add an engraving on the caseback, live price updates'},
-    {t:'Furniture room builder',d:'Drag furniture into a room, change materials, save layout',
-     p:'A 3D room planner: drag chairs, tables, lamps into a room from a sidebar, change materials on each item, orbit the room, save and load layouts to localStorage'},
-    {t:'Car paint booth',d:'Car with metallic/pearl paint options and rim swaps',
-     p:'An automotive paint configurator: a stylized car in a studio, switch between 8 paint finishes including metallic and pearl, swap wheels between 4 rim designs, save a build sheet'}
-  ],
-  'Portfolio / personal':[
-    {t:'Developer portfolio',d:'Particle nebula hero, glass project grid, scroll reveal',
-     p:'A developer portfolio: hero is a particle nebula that reacts to cursor velocity with connecting lines, below is a glass-morphism grid of 6 projects with hover tilt, scroll reveals project details one by one'},
-    {t:'Photographer showcase',d:'Walk through a 3D gallery of framed photos',
-     p:'A photographer\'s 3D showcase: walk through a minimalist gallery corridor with framed photos on the walls, click any frame to zoom in with caption, ambient music fades in on interaction'}
-  ],
-  'Games / interactive':[
-    {t:'Isometric tower defense',d:'Place towers on a grid, enemies walk the path',
-     p:'An isometric tower defense mini-game: a grid-based map with a curved enemy path, click tiles to place towers, enemies spawn periodically, towers shoot projectiles that damage them, waves increase difficulty'},
-    {t:'Endless runner',d:'Procedural obstacles, jump mechanics, score counter',
-     p:'A 3D endless runner: a character runs forward down a procedurally generated track with obstacles to jump over, coins to collect, increasing speed, and a score counter — all in one HTML file'}
-  ],
-  'Physics / simulation':[
-    {t:'Verlet cloth',d:'Simulated cloth reacting to wind and mouse',
-     p:'A Verlet-integration cloth simulation: a 20x20 grid of connected particles with structural and shear constraints, gravity, wind noise, and mouse-drag interaction — rendered as points with glow'},
-    {t:'Solar system',d:'Real orbital ratios, clickable planets, info panel',
-     p:'An interactive solar system with real orbital speed ratios, textured planets, clickable for info panel, with Saturn\'s rings and Earth\'s moon orbiting correctly'},
-    {t:'Fluid particles',d:'5000 particles in a flow field',
-     p:'A fluid particle simulation: 5000 particles that follow a curl-noise vector field, with glowing trails, mouse repulsion, and a colour palette based on velocity magnitude'}
-  ],
-  'Data / dashboards':[
-    {t:'3D bar chart',d:'Animated bars, hover tooltips, category colours',
-     p:'A 3D data visualization: bars rise from a grid in an animated intro, hover to see values, colours encode categories, camera slowly orbits, click a bar to highlight its series'},
-    {t:'Globe with routes',d:'Earth with animated flight arcs between cities',
-     p:'A 3D globe with country borders, animated arcs flying between 6 major cities, click a city to focus the camera and show its data, day/night lighting based on real time'}
-  ],
-  'Shader / abstract':[
-    {t:'Raymarched fractal',d:'Mandelbulb with mouse-controlled camera',
-     p:'A raymarched Mandelbulb fractal with mouse-controlled camera orbit, smooth colour gradients from depth, glow and bloom post-processing, and 60fps performance'},
-    {t:'Liquid metal',d:'Animated noise-based metallic surface with reflections',
-     p:'A liquid metal sphere rendered with animated noise displacement, environment reflections from a procedural gradient sky, and chromatic aberration post-processing'}
-  ]
-};
+var keys = {};
+var picked = {};
+var cool = {};
+var processes = [];
+var current = null;
+var files = null;
+var plan = null;
+var brief = null;
+var target = 'single';
 
 /* ═══════════════════════════════════════════════════════════
-   4 · STATE
+   HELPERS
    ═══════════════════════════════════════════════════════════ */
-let keys={}, picked={}, route={planner:'auto',builder:'auto',reviewer:'auto',fixer:'auto'};
-let cool={}, TS=null;
-let plan=null, files=null, brief=null, target='single', mode='pro', preset='auto';
-let tokens={in:0, out:0};
-let chatEl, pbar, ptxt, stat;
+function $(id){ return document.getElementById(id); }
 
-/* Processes */
-const PROCESSES = [];
-let CURRENT_PROC = null;
-
-/* Materials */
-const MATERIALS = [];
-const MAX_MATERIALS = 50;
-
-/* ═══════════════════════════════════════════════════════════
-   5 · MATERIALS CATEGORIZATION
-   ═══════════════════════════════════════════════════════════ */
-const CATEGORIES = {
-  audio: /\.(mp3|wav|ogg|m4a|flac|aac|opus|wma|aiff?)$/i,
-  video: /\.(mp4|mov|webm|mkv|avi|m4v|flv|wmv|mpe?g)$/i,
-  image: /\.(png|jpe?g|gif|svg|webp|bmp|ico|avif|tiff?|heic)$/i,
-  document: /\.(pdf|txt|md|markdown|docx?|xlsx?|pptx?|csv|json|xml|yaml|yml|rtf|odt|ods|odp|log|ini|toml|cfg|env)$/i,
-  code: /\.(js|mjs|jsx|ts|tsx|py|java|kt|go|rs|c|cpp|h|hpp|html?|css|scss|sass|sh|bash|sql|rb|php|swift|cs|vue|svelte|dart|lua|r)$/i,
-  '3d': /\.(glb|gltf|obj|fbx|stl|dae|ply|usdz|3ds)$/i,
-  archive: /\.(zip|tar|gz|rar|7z|bz2|xz)$/i,
-  font: /\.(ttf|otf|woff2?|eot)$/i
-};
-const TEXT_EXTS = /\.(txt|md|markdown|json|xml|yaml|yml|csv|log|ini|toml|cfg|env|sh|bash|sql|js|mjs|jsx|ts|tsx|py|java|kt|go|rs|c|cpp|h|hpp|html?|css|scss|sass|svg|rb|php|swift|cs|vue|svelte|dart|lua|r)$/i;
-
-function categorize(name){
-  for(const [cat, re] of Object.entries(CATEGORIES)){
-    if(re.test(name)) return cat;
-  }
-  return 'other';
+function say(who, text, cls){
+  var d = document.createElement('div');
+  d.className = 'msg';
+  var emoji = P[who] ? P[who].e : (who === 'user' ? '🧑' : '⚙');
+  var name = P[who] ? P[who].n : (who === 'user' ? 'you' : 'system');
+  var whoSpan = document.createElement('span');
+  whoSpan.className = 'who ' + who;
+  whoSpan.textContent = emoji + ' ' + name;
+  var txt = document.createElement('span');
+  txt.className = 'txt' + (cls ? ' ' + cls : '');
+  txt.textContent = text;
+  d.appendChild(whoSpan);
+  d.appendChild(txt);
+  $('chat').appendChild(d);
+  $('chat').scrollTop = $('chat').scrollHeight;
 }
 
-const CAT_ICONS = {audio:'🎵',video:'🎬',image:'🖼️',document:'📄',code:'💻',
-  '3d':'🧊',archive:'📦',font:'🔤',other:'📎'};
-
-/* ═══════════════════════════════════════════════════════════
-   6 · MATERIALS INTAKE
-   ═══════════════════════════════════════════════════════════ */
-async function addFiles(fileList){
-  if(MATERIALS.length >= MAX_MATERIALS){
-    say('system', `Max ${MAX_MATERIALS} materials reached. Remove some first.`, 'er');
-    return;
-  }
-  const arr = Array.from(fileList);
-  const space = MAX_MATERIALS - MATERIALS.length;
-  if(arr.length > space){
-    say('system', `Only adding first ${space} of ${arr.length} files (${MAX_MATERIALS} max).`, 'wn');
-    arr.splice(space);
-  }
-  let added = 0;
-  for(const f of arr){
-    try{
-      await processFile(f);
-      added++;
-    }catch(e){
-      say('system', `Failed to add ${f.name}: ${e.message}`, 'er');
-    }
-  }
-  if(added) say('system', `Added ${added} material${added>1?'s':''}.`, 'ok');
-  renderMaterials();
+function stat(t, c){
+  var el = $('stat');
+  el.textContent = t;
+  el.className = 'badge' + (c ? ' ' + c : '');
 }
 
-async function processFile(file){
-  const cat = categorize(file.name);
-  const rec = {
-    id: 'm-' + Date.now() + '-' + Math.random().toString(36).slice(2,6),
-    name: file.name,
-    size: file.size,
-    type: file.type || cat,
-    category: cat,
-    content: null,
-    preview: null,
-    meta: {}
-  };
-  // Text extraction
-  if(TEXT_EXTS.test(file.name) && file.size < 500000){
-    try{ rec.content = (await file.text()).slice(0, 8000); }
-    catch(e){}
-  } else if(cat === 'document' && /\.(pdf)$/i.test(file.name)){
-    rec.meta.note = 'PDF (binary — content not extracted, filename sent as hint)';
-  }
-  // Image preview
-  if(cat === 'image' && file.size < 5_000_000){
-    try{
-      rec.preview = await fileToDataURL(file);
-      const dim = await imageDimensions(rec.preview);
-      rec.meta.dim = `${dim.w}×${dim.h}`;
-    }catch(e){}
-  }
-  // Audio/video
-  if((cat === 'audio' || cat === 'video') && file.size < 100_000_000){
-    try{
-      rec.preview = URL.createObjectURL(file);
-      const dur = await mediaDuration(rec.preview, cat);
-      if(dur) rec.meta.dur = dur;
-    }catch(e){}
-  }
-  MATERIALS.push(rec);
+function prog(p, t){
+  $('pbar').style.width = p + '%';
+  $('ptxt').textContent = t || '';
 }
 
-function fileToDataURL(file){
-  return new Promise((res, rej)=>{
-    const r = new FileReader();
-    r.onload = () => res(r.result);
-    r.onerror = rej;
-    r.readAsDataURL(file);
+function esc(s){
+  return String(s).replace(/[&<>"'`$]/g, function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;',
+      '`':'&#96;','$':'&#36;'}[c];
   });
-}
-function imageDimensions(dataURL){
-  return new Promise((res, rej)=>{
-    const img = new Image();
-    img.onload = () => res({w: img.width, h: img.height});
-    img.onerror = rej;
-    img.src = dataURL;
-  });
-}
-function mediaDuration(url, kind){
-  return new Promise((res)=>{
-    const el = document.createElement(kind === 'audio' ? 'audio' : 'video');
-    el.preload = 'metadata';
-    el.onloadedmetadata = () => res(el.duration);
-    el.onerror = () => res(null);
-    setTimeout(()=>res(null), 3000);
-    el.src = url;
-  });
-}
-
-function removeMaterial(id){
-  const i = MATERIALS.findIndex(m => m.id === id);
-  if(i >= 0){ MATERIALS.splice(i, 1); renderMaterials(); }
-}
-
-function renderMaterials(){
-  const root = document.getElementById('matList');
-  const count = document.getElementById('matCount');
-  if(!root) return;
-  count.textContent = `${MATERIALS.length}/${MAX_MATERIALS}`;
-  if(!MATERIALS.length){ root.innerHTML = ''; return; }
-  root.innerHTML = '';
-  MATERIALS.forEach(m => {
-    const el = document.createElement('div');
-    el.className = 'mat-item';
-    const icon = CAT_ICONS[m.category] || '📎';
-    const catClass = m.category === '3d' ? 'three-d' : m.category;
-    let previewHTML = '';
-    if(m.category === 'image' && m.preview){
-      previewHTML = `<img class="preview" src="${m.preview}" alt="">`;
-    } else if(m.category === 'audio' && m.preview){
-      previewHTML = `<audio class="preview audio" controls src="${m.preview}" style="max-width:180px"></audio>`;
-    } else if(m.category === 'video' && m.preview){
-      previewHTML = `<video class="preview video" src="${m.preview}" muted></video>`;
-    } else {
-      previewHTML = `<div class="icon">${icon}</div>`;
-    }
-    const metaBits = [];
-    metaBits.push(formatSize(m.size));
-    if(m.meta.dim) metaBits.push(m.meta.dim);
-    if(m.meta.dur) metaBits.push(m.meta.dur.toFixed(1) + 's');
-    if(m.content) metaBits.push('text extracted (' + m.content.length + ' chars)');
-    if(m.meta.note) metaBits.push(m.meta.note);
-    el.innerHTML = `
-      ${previewHTML}
-      <div class="info">
-        <div class="name" title="${m.name}">${m.name}</div>
-        <div class="meta">
-          <span class="mat-cat ${catClass}">${m.category}</span>
-          ${metaBits.map(x=>`<span>${x}</span>`).join('')}
-        </div>
-      </div>
-      <div class="acts">
-        <button class="gh sm" onclick="removeMaterial('${m.id}')" title="Remove">✕</button>
-      </div>`;
-    root.appendChild(el);
-  });
-}
-
-function formatSize(b){
-  if(b < 1024) return b + ' B';
-  if(b < 1024*1024) return (b/1024).toFixed(1) + ' KB';
-  if(b < 1024*1024*1024) return (b/1024/1024).toFixed(1) + ' MB';
-  return (b/1024/1024/1024).toFixed(2) + ' GB';
-}
-
-function materialsContext(){
-  if(!MATERIALS.length) return '';
-  let ctx = '\n\nMATERIALS PROVIDED BY THE USER (use these — do not invent replacements):\n';
-  MATERIALS.forEach(m => {
-    const bits = [m.category + ':', m.name, '(' + formatSize(m.size) + ')'];
-    if(m.meta.dim) bits.push(m.meta.dim);
-    if(m.meta.dur) bits.push(m.meta.dur.toFixed(1) + 's');
-    ctx += '- ' + bits.join(' ') + '\n';
-    if(m.content){
-      ctx += '  TEXT CONTENT (first 1500 chars):\n';
-      ctx += m.content.slice(0, 1500).split('\n').map(l => '    ' + l).join('\n') + '\n';
-    }
-  });
-  return ctx;
 }
 
 /* ═══════════════════════════════════════════════════════════
-   7 · BOOT
+   KEY MANAGEMENT
    ═══════════════════════════════════════════════════════════ */
-function boot(){
-  chatEl = document.getElementById('chat');
-  pbar = document.getElementById('pbar');
-  ptxt = document.getElementById('ptxt');
-  stat = document.getElementById('stat');
-  drawPool(); drawRoute(); drawPresets(); drawPrompts(); drawStages();
-  load(); drawEx(); updateTokStats();
-  document.querySelectorAll('input[name=tgt]').forEach(r => r.onchange = drawEx);
-  document.querySelectorAll('.tabs button').forEach(b =>
-    b.onclick = () => switchTab(b.dataset.tab));
-  ['planner','builder','reviewer','fixer'].forEach(r => {
-    const el = document.getElementById('rt-' + r);
-    if(el) el.onchange = e => { route[r] = e.target.value; };
-  });
-  // Drop zone
-  const dz = document.getElementById('dropzone');
-  const fi = document.getElementById('fileInput');
-  dz.onclick = () => fi.click();
-  fi.onchange = e => { addFiles(e.target.files); fi.value = ''; };
-  dz.ondragover = e => { e.preventDefault(); dz.classList.add('drag'); };
-  dz.ondragleave = e => { dz.classList.remove('drag'); };
-  dz.ondrop = e => {
-    e.preventDefault(); dz.classList.remove('drag');
-    if(e.dataTransfer.files.length) addFiles(e.dataTransfer.files);
-  };
-  // Global drop prevention
-  document.addEventListener('dragover', e => e.preventDefault());
-  document.addEventListener('drop', e => e.preventDefault());
-  loadProcesses();
-  renderProcesses();
-}
-
-function switchTab(name){
-  document.querySelectorAll('.tabs button').forEach(b =>
-    b.classList.toggle('on', b.dataset.tab === name));
-  document.querySelectorAll('.tabcontent').forEach(s =>
-    s.classList.toggle('on', s.id === 'tc-' + name));
-  if(name === 'history') loadHistory();
-  if(name === 'processes') renderProcesses();
-  if(name === 'settings'){ drawRoute(); updateTokStats(); }
-}
-
 function drawPool(){
-  const g = document.getElementById('pool'); g.innerHTML = '';
-  for(const [id, p] of Object.entries(P)){
-    const d = document.createElement('div'); d.className = 'pcard';
-    const opts = p.m.map(x => `<option value="${x}">`).join('');
-    d.innerHTML = `<div class="ph"><span class="dot" id="dot-${id}"></span>
-      <span class="em">${p.e}</span><span>${p.n}</span>
-      <span class="t ${p.t}">${p.t==='hi'?'strong':p.t==='mid'?'balanced':'fast'}</span></div>
-      <input type="password" id="k-${id}" placeholder="${p.hint}">
-      <input list="dl-${id}" id="m-${id}" placeholder="model" value="${p.m[0]}">
-      <datalist id="dl-${id}">${opts}</datalist>`;
+  var g = $('pool');
+  g.innerHTML = '';
+  Object.keys(P).forEach(function(id){
+    var p = P[id];
+    var d = document.createElement('div');
+    d.className = 'pcard';
+    d.innerHTML =
+      '<div class="pn">' + p.e + ' ' + p.n + '</div>' +
+      '<input id="k-' + id + '" type="password" placeholder="' + esc(p.hint) + '">' +
+      '<input id="m-' + id + '" placeholder="model">';
     g.appendChild(d);
-    d.querySelector('#k-' + id).oninput = e => {
-      keys[id] = e.target.value.trim(); refreshDots(); drawRoute();
-    };
-    d.querySelector('#m-' + id).oninput = e => {
-      picked[id] = e.target.value.trim();
-    };
-  }
-}
-
-function drawRoute(){
-  const r = document.getElementById('route');
-  if(!r) return;
-  r.innerHTML = '';
-  ROLES.forEach(role => {
-    const s = document.createElement('select'); s.id = 'rt-' + role;
-    let h = `<option value="auto">auto — best available</option>`;
-    for(const [id, p] of Object.entries(P)){
-      if(!keys[id]) continue;
-      p.m.forEach(m => {
-        const v = id + '::' + m, sel = route[role] === v ? ' selected' : '';
-        h += `<option value="${v}"${sel}>${p.e} ${p.n} · ${m}</option>`;
-      });
-    }
-    s.innerHTML = h;
-    s.onchange = e => { route[role] = e.target.value; };
-    const lab = document.createElement('span'); lab.textContent = ROLE_NAME[role];
-    r.appendChild(lab); r.appendChild(s);
+    var kEl = $('k-' + id);
+    var mEl = $('m-' + id);
+    kEl.value = keys[id] || '';
+    mEl.value = picked[id] || p.m[0];
+    kEl.oninput = function(){ keys[id] = kEl.value.trim(); };
+    mEl.oninput = function(){ picked[id] = mEl.value.trim(); };
   });
 }
 
-function drawPresets(){
-  const g = document.getElementById('presets'); g.innerHTML = '';
-  for(const [id, p] of Object.entries(PRESETS)){
-    const d = document.createElement('div');
-    d.className = 'preset' + (preset === id ? ' on' : '');
-    const feats = p.features.length
-      ? `<div class="feats">${p.features.map(f => `<span>${f}</span>`).join('')}</div>`
-      : '';
-    d.innerHTML = `<div class="t"><span>${p.e}</span>${p.n}</div>
-      <div class="d">${p.d}</div>${feats}`;
-    d.onclick = () => { preset = id; drawPresets(); };
-    g.appendChild(d);
-  }
-}
-
-function drawPrompts(){
-  const root = document.getElementById('promptsList');
-  if(!root) return;
-  root.innerHTML = '';
-  for(const [cat, list] of Object.entries(PROMPTS)){
-    const h = document.createElement('div'); h.className = 'cat-head';
-    h.textContent = cat; root.appendChild(h);
-    list.forEach(item => {
-      const d = document.createElement('div'); d.className = 'prompt-item';
-      d.innerHTML = `<div class="t">${item.t}</div><div class="d">${item.d}</div>`;
-      d.onclick = () => {
-        document.getElementById('task').value = item.p;
-        switchTab('build');
-        document.getElementById('task').focus();
-        document.getElementById('task').scrollIntoView({behavior:'smooth', block:'center'});
-      };
-      root.appendChild(d);
-    });
-  }
-}
-
-function drawStages(){
-  const c = document.getElementById('stages'); c.innerHTML = '';
-  ['brief','architect','scaffold','build','compile','review','repair','package'].forEach(s => {
-    const d = document.createElement('div'); d.className = 'stg';
-    d.id = 'st-' + s; d.textContent = s; c.appendChild(d);
-  });
-}
-function stg(name, state){
-  const e = document.getElementById('st-' + name);
-  if(e) e.className = 'stg ' + state;
-}
-function refreshDots(){
-  Object.keys(P).forEach(id => {
-    const d = document.getElementById('dot-' + id);
-    if(d) d.className = 'dot' + (keys[id] ? ' on' : '');
-  });
-}
-
-function drawEx(){
-  const t = document.querySelector('input[name=tgt]:checked').value;
-  const c = document.getElementById('exs'); c.innerHTML = '';
-  EXAMPLES[t].forEach(x => {
-    const s = document.createElement('span'); s.className = 'ex';
-    s.textContent = x.length > 70 ? x.slice(0, 70) + '…' : x;
-    s.title = x;
-    s.onclick = () => document.getElementById('task').value = x;
-    c.appendChild(s);
-  });
-}
-
-/* ═══════════════════════════════════════════════════════════
-   8 · PERSISTENCE
-   ═══════════════════════════════════════════════════════════ */
 function saveKeys(){
-  localStorage.setItem('af4', JSON.stringify({keys, picked, route}));
-  say('system', 'Saved. ' + Object.keys(keys).length + ' providers connected.', 'ok');
-}
-function load(){
   try{
-    const s = JSON.parse(localStorage.getItem('af4') || '{}');
-    keys = s.keys || {}; picked = s.picked || {};
-    route = Object.assign({planner:'auto',builder:'auto',reviewer:'auto',fixer:'auto'}, s.route || {});
-    Object.entries(keys).forEach(([id, v]) => {
-      const e = document.getElementById('k-' + id); if(e) e.value = v;
-    });
-    Object.entries(picked).forEach(([id, v]) => {
-      const e = document.getElementById('m-' + id); if(e) e.value = v;
-    });
-    refreshDots(); drawRoute();
-  }catch(e){}
-}
-function wipe(){
-  localStorage.removeItem('af4'); keys = {}; picked = {};
-  Object.keys(P).forEach(id => { document.getElementById('k-' + id).value = ''; });
-  refreshDots(); drawRoute(); say('system', 'Reset.', 'mu');
-}
-
-/* ═══════════════════════════════════════════════════════════
-   9 · CHAT + PROGRESS
-   ═══════════════════════════════════════════════════════════ */
-function say(who, text, cls=''){
-  const d = document.createElement('div'); d.className = 'msg';
-  const w = document.createElement('span'); w.className = 'w ' + who;
-  w.textContent = P[who] ? P[who].e + ' ' + P[who].n : (who === 'system' ? '⚙ system' : who);
-  const x = document.createElement('span'); x.className = 'x ' + cls;
-  x.textContent = text;
-  d.append(w, x); chatEl.appendChild(d);
-  chatEl.scrollTop = chatEl.scrollHeight;
-}
-function setStat(t, c=''){ stat.textContent = t; stat.className = 'badge ' + c; }
-function prog(pct, t=''){ pbar.style.width = pct + '%'; ptxt.textContent = t; }
-
-/* ═══════════════════════════════════════════════════════════
-   10 · TOKEN COUNTING
-   ═══════════════════════════════════════════════════════════ */
-function countTokens(text){ return Math.ceil(text.length / 3.5); }
-function trackTokens(kind, text){
-  tokens[kind] += countTokens(text);
-  updateTokStats();
-  if(CURRENT_PROC){
-    CURRENT_PROC.tokens[kind] += countTokens(text);
+    localStorage.setItem('af-keys', JSON.stringify({keys: keys, picked: picked}));
+    var count = Object.keys(keys).filter(function(k){ return keys[k]; }).length;
+    say('system', 'Saved ' + count + ' keys', 'ok');
+  }catch(e){
+    say('system', 'Save failed: ' + e.message, 'err');
   }
 }
-function updateTokStats(){
-  const el = document.getElementById('tokStats');
-  if(!el) return;
-  el.innerHTML = `
-    <div class="stat-card"><div class="v">${tokens.in.toLocaleString()}</div><div class="l">Input tokens</div></div>
-    <div class="stat-card"><div class="v">${tokens.out.toLocaleString()}</div><div class="l">Output tokens</div></div>
-    <div class="stat-card"><div class="v">${(tokens.in + tokens.out).toLocaleString()}</div><div class="l">Total this session</div></div>`;
+
+function loadKeys(){
+  try{
+    var s = JSON.parse(localStorage.getItem('af-keys') || '{}');
+    keys = s.keys || {};
+    picked = s.picked || {};
+  }catch(e){}
+  drawPool();
 }
 
 /* ═══════════════════════════════════════════════════════════
-   11 · PROVIDER CALLS
+   PROVIDER CALLS
    ═══════════════════════════════════════════════════════════ */
-async function callModel(prov, model, sys, user, maxTok=4000){
-  const p = P[prov], key = keys[prov];
-  if(!key) throw new Error('no key');
-  const H = {'Content-Type':'application/json'};
-  let url, body;
+async function callModel(prov, model, sys, user, maxTok){
+  maxTok = maxTok || 4000;
+  var p = P[prov];
+  var key = keys[prov];
+  if(!key) throw new Error('no key for ' + prov);
+  var H = {'Content-Type': 'application/json'};
+  var url, body;
+
   if(p.k === 'gemini'){
-    url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${key}`;
-    body = {contents:[{role:'user', parts:[{text: sys + '\n\n' + user}]}],
-      generationConfig:{maxOutputTokens: maxTok, temperature: 0.6}};
+    url = 'https://generativelanguage.googleapis.com/v1beta/models/' + model +
+          ':generateContent?key=' + key;
+    body = {
+      contents: [{role: 'user', parts: [{text: sys + '\n\n' + user}]}],
+      generationConfig: {maxOutputTokens: maxTok, temperature: 0.6}
+    };
   } else if(p.k === 'anthropic'){
     url = 'https://api.anthropic.com/v1/messages';
-    H['x-api-key'] = key; H['anthropic-version'] = '2023-06-01';
+    H['x-api-key'] = key;
+    H['anthropic-version'] = '2023-06-01';
     H['anthropic-dangerous-direct-browser-access'] = 'true';
-    body = {model, max_tokens: maxTok, system: sys,
-      messages:[{role:'user', content: user}]};
+    body = {model: model, max_tokens: maxTok, system: sys,
+      messages: [{role: 'user', content: user}]};
   } else {
-    url = p.base + '/chat/completions';
+    url = (p.base || 'https://api.openai.com/v1') + '/chat/completions';
     H['Authorization'] = 'Bearer ' + key;
     if(prov === 'openrouter'){
-      H['HTTP-Referer'] = location.origin || 'https://agentforge';
-      H['X-Title'] = 'AgentForge Pro';
+      H['HTTP-Referer'] = (location.origin || 'https://agentforge');
+      H['X-Title'] = 'AgentForge';
     }
-    body = {model, max_tokens: maxTok, temperature: 0.6,
-      messages:[{role:'system', content: sys}, {role:'user', content: user}]};
+    body = {model: model, max_tokens: maxTok, temperature: 0.6,
+      messages: [{role: 'system', content: sys}, {role: 'user', content: user}]};
   }
-  trackTokens('in', sys + user);
-  const r = await fetch(url, {method:'POST', headers: H, body: JSON.stringify(body)});
+
+  var r = await fetch(url, {method: 'POST', headers: H, body: JSON.stringify(body)});
   if(!r.ok){
-    const t = await r.text();
-    const e = new Error(`${p.n} ${r.status}: ${t.slice(0, 140)}`);
-    e.status = r.status; throw e;
+    var t = await r.text();
+    var err = new Error(p.n + ' ' + r.status + ': ' + t.slice(0, 150));
+    err.status = r.status;
+    throw err;
   }
-  const j = await r.json();
-  let text = '';
-  if(p.k === 'gemini') text = j.candidates?.[0]?.content?.parts?.map(x => x.text).join('') || '';
-  else if(p.k === 'anthropic') text = (j.content || []).map(x => x.text).join('');
-  else text = j.choices?.[0]?.message?.content || '';
-  trackTokens('out', text);
+  var j = await r.json();
+  var text = '';
+  if(p.k === 'gemini'){
+    if(j.candidates && j.candidates[0] && j.candidates[0].content &&
+       j.candidates[0].content.parts){
+      text = j.candidates[0].content.parts.map(function(x){ return x.text || ''; }).join('');
+    }
+  } else if(p.k === 'anthropic'){
+    text = (j.content || []).map(function(x){ return x.text || ''; }).join('');
+  } else {
+    if(j.choices && j.choices[0] && j.choices[0].message){
+      text = j.choices[0].message.content || '';
+    }
+  }
   return text;
 }
 
-function candidates(role){
-  const out = [];
-  const r = route[role];
-  if(r && r !== 'auto'){
-    const [a, b] = r.split('::');
-    out.push({prov: a, model: b});
-  }
-  ROLE_LADDER[role].forEach(id => {
-    if(keys[id]) out.push({prov: id, model: picked[id] || P[id].m[0]});
-  });
-  return out;
-}
-
 async function callRole(role, sys, user, maxTok, label){
-  const list = candidates(role);
+  var list = [];
+  ROLE_LADDER[role].forEach(function(id){
+    if(keys[id]) list.push({prov: id, model: picked[id] || P[id].m[0]});
+  });
   if(!list.length) throw new Error('No API key for ' + role);
-  let last;
-  for(const {prov, model} of list){
+  var lastErr;
+  for(var i = 0; i < list.length; i++){
+    var prov = list[i].prov;
+    var model = list[i].model;
     if(cool[prov] > Date.now()){
-      say(prov, '⏳ cooling, skipping', 'mu'); continue;
+      say(prov, '⏳ cooling, skip');
+      continue;
     }
     try{
-      if(label) say(prov, label, 'mu');
-      const t = await callModel(prov, model, sys, user, maxTok);
+      if(label) say(prov, label);
+      var t = await callModel(prov, model, sys, user, maxTok);
       if(!t || t.trim().length < 8) throw new Error('empty response');
-      if(CURRENT_PROC && CURRENT_PROC.stages[role]){
-        CURRENT_PROC.stages[role].model = prov + ' / ' + model;
-      }
-      return {prov, model, text: t};
+      return {prov: prov, model: model, text: t};
     }catch(e){
-      last = e;
-      if(e.status === 429 || e.status === 402 || /rate|quota|limit/i.test(e.message))
+      lastErr = e;
+      if(e.status === 429 || /rate|quota|limit/i.test(e.message)){
         cool[prov] = Date.now() + 60000;
-      say(prov, '⚠ ' + e.message, 'er');
+      }
+      say(prov, '⚠ ' + e.message, 'err');
     }
   }
-  throw last || new Error('role ' + role + ' failed');
+  throw lastErr || new Error('role ' + role + ' failed');
 }
 
 async function testAll(){
-  say('system', 'Pinging every provider with a key…', 'mu');
-  for(const id of Object.keys(P)){
+  say('system', 'Testing providers...');
+  var ids = Object.keys(P);
+  for(var i = 0; i < ids.length; i++){
+    var id = ids[i];
     if(!keys[id]) continue;
     try{
       await callModel(id, picked[id] || P[id].m[0], 'Reply with exactly: ok', 'ok', 8);
-      say(id, '✓ reachable', 'ok');
-      const dot = document.getElementById('dot-' + id);
-      if(dot) dot.className = 'dot on';
+      say(id, '✓ works', 'ok');
     }catch(e){
-      say(id, '✗ ' + e.message, 'er');
+      say(id, '✗ ' + e.message, 'err');
     }
   }
 }
 
 /* ═══════════════════════════════════════════════════════════
-   12 · UTILITIES
+   JSON / CODE HELPERS
    ═══════════════════════════════════════════════════════════ */
-function jparse(t){
+function parseJSON(t){
   t = t.replace(/```(?:json)?/gi, '').trim();
-  const a = t.indexOf('{'), b = t.lastIndexOf('}');
-  if(a < 0 || b < 0) throw new Error('model returned no JSON');
+  var a = t.indexOf('{');
+  var b = t.lastIndexOf('}');
+  if(a < 0 || b < 0) throw new Error('No JSON in response');
   return JSON.parse(t.slice(a, b + 1));
 }
-function defence(t){
+
+function stripCodeFences(t){
   return t.replace(/^```[\w-]*\n?/, '').replace(/```\s*$/, '').trim();
 }
-function balance(s){
-  const st = []; let q = null, esc = false, ln = false, bk = false;
-  for(let i = 0; i < s.length; i++){
-    const c = s[i], n = s[i+1];
-    if(ln){ if(c === '\n') ln = false; continue; }
-    if(bk){ if(c === '*' && n === '/'){ bk = false; i++; } continue; }
+
+function balanced(s){
+  var stack = [];
+  var q = null;
+  var escaped = false;
+  var inLine = false;
+  var inBlock = false;
+  for(var i = 0; i < s.length; i++){
+    var c = s[i];
+    var n = s[i+1];
+    if(inLine){ if(c === '\n') inLine = false; continue; }
+    if(inBlock){ if(c === '*' && n === '/'){ inBlock = false; i++; } continue; }
     if(q){
-      if(esc){ esc = false; continue; }
-      if(c === '\\'){ esc = true; continue; }
+      if(escaped){ escaped = false; continue; }
+      if(c === '\\'){ escaped = true; continue; }
       if(c === q) q = null;
       continue;
     }
-    if(c === '/' && n === '/'){ ln = true; i++; continue; }
-    if(c === '/' && n === '*'){ bk = true; i++; continue; }
+    if(c === '/' && n === '/'){ inLine = true; i++; continue; }
+    if(c === '/' && n === '*'){ inBlock = true; i++; continue; }
     if(c === '"' || c === "'" || c === '`'){ q = c; continue; }
-    if('([{'.includes(c)) st.push(c);
-    else if(')]}'.includes(c)){
-      const m = {')':'(', ']':'[', '}':'{'}[c];
-      if(st.pop() !== m) return false;
+    if('([{'.indexOf(c) >= 0) stack.push(c);
+    else if(')]}'.indexOf(c) >= 0){
+      var match = {')':'(', ']':'[', '}':'{'}[c];
+      if(stack.pop() !== match) return false;
     }
   }
-  return st.length === 0;
-}
-async function loadTS(){
-  if(TS) return TS;
-  try{
-    const m = await import('https://esm.sh/typescript@5.4.5');
-    TS = m.default || m;
-  }catch(e){ TS = null; }
-  return TS;
-}
-async function compileCheck(path, code){
-  const errs = [];
-  const ext = path.split('.').pop();
-  const isCode = /^(ts|tsx|js|jsx)$/.test(ext);
-  if(isCode){
-    if(!balance(code)) errs.push('unbalanced brackets — truncated or malformed');
-    if(/\b(TODO|FIXME)\b|implement this|rest of (the )?(code|file)|your code here/i.test(code))
-      errs.push('contains placeholder markers');
-    const ts = await loadTS();
-    if(ts){
-      const kind = /tsx$/.test(ext) ? ts.ScriptKind.TSX
-        : /ts$/.test(ext) ? ts.ScriptKind.TS
-        : /jsx$/.test(ext) ? ts.ScriptKind.JSX
-        : ts.ScriptKind.JS;
-      try{
-        const out = ts.transpileModule(code, {fileName: path,
-          compilerOptions:{jsx: ts.JsxEmit.ReactJSX, target: ts.ScriptTarget.ES2020,
-            allowJs: true, noEmit: true},
-          reportDiagnostics: true});
-        (out.diagnostics || []).slice(0, 4).forEach(d => {
-          if(d.category === ts.DiagnosticCategory.Error)
-            errs.push('syntax: ' + ts.flattenDiagnosticMessageText(d.messageText, ' '));
-        });
-      }catch(e){ errs.push('parser crashed: ' + e.message); }
-    }
-  }
-  if(ext === 'json'){ try{ JSON.parse(code); }catch(e){ errs.push('invalid JSON: ' + e.message); } }
-  if(ext === 'css' || ext === 'kts' || ext === 'kt'){
-    if(!balance(code)) errs.push('unbalanced brackets');
-  }
-  if(ext === 'html'){
-    try{
-      const d = new DOMParser().parseFromString(code, 'text/html');
-      if(d.querySelector('parsererror')) errs.push('malformed HTML');
-      if(!d.querySelector('body')) errs.push('no <body>');
-    }catch(e){ errs.push('HTML parse error'); }
-  }
-  return errs;
+  return stack.length === 0;
 }
 
 /* ═══════════════════════════════════════════════════════════
-   13 · SCAFFOLD + INFRA
+   SCAFFOLD (deterministic, zero tokens)
    ═══════════════════════════════════════════════════════════ */
-function tokensCSS(d){
-  const t = d || {};
-  const c = {bg: t.bg || '#0b0f16', surface: t.surface || '#131a26',
-    primary: t.primary || '#5b8cff', accent: t.accent || '#22d3a6',
-    text: t.text || '#eef2f8', muted: t.muted || '#8b96a8',
-    radius: t.radius || '14px', font: t.font || "Inter,system-ui,sans-serif"};
-  return `:root{--bg:${c.bg};--surface:${c.surface};--surface-2:color-mix(in srgb,${c.surface} 82%,#fff);
---primary:${c.primary};--accent:${c.accent};--text:${c.text};--muted:${c.muted};
---radius:${c.radius};--font:${c.font};--shadow:0 10px 30px rgba(0,0,0,.35)}
-*,*::before,*::after{box-sizing:border-box}
-html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:var(--font);
--webkit-font-smoothing:antialiased;overflow-x:hidden}
-h1,h2,h3{line-height:1.15;margin:0 0 .5em;letter-spacing:-.02em}
-h1{font-size:clamp(2rem,6vw,4.2rem);font-weight:800}
-h2{font-size:clamp(1.4rem,3vw,2.2rem);font-weight:700}
-p{color:var(--muted);line-height:1.65;margin:0 0 1em}
-a{color:var(--primary);text-decoration:none}
-button,.btn{font:inherit;font-weight:600;cursor:pointer;border:0;border-radius:var(--radius);
-padding:.8rem 1.4rem;background:var(--primary);color:#00122e;transition:transform .15s,filter .15s}
-button:hover,.btn:hover{filter:brightness(1.1);transform:translateY(-1px)}
-.card{background:var(--surface);border:1px solid color-mix(in srgb,var(--muted) 22%,transparent);
-border-radius:var(--radius);padding:1.4rem;box-shadow:var(--shadow)}
-.wrap{max-width:1200px;margin:0 auto;padding:0 1.5rem}
-.grid{display:grid;gap:1.2rem;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
-:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}`;
+function tokensCSS(design){
+  var d = design || {};
+  return [
+    ':root {',
+    '  --bg: ' + (d.bg || '#0b0f16') + ';',
+    '  --surface: ' + (d.surface || '#131a26') + ';',
+    '  --primary: ' + (d.primary || '#5b8cff') + ';',
+    '  --accent: ' + (d.accent || '#22d3a6') + ';',
+    '  --text: ' + (d.text || '#eef2f8') + ';',
+    '  --muted: ' + (d.muted || '#8b96a8') + ';',
+    '  --radius: ' + (d.radius || '14px') + ';',
+    '}',
+    '*, *::before, *::after { box-sizing: border-box; }',
+    'html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text);',
+    '  font-family: Inter, system-ui, sans-serif; -webkit-font-smoothing: antialiased;',
+    '  overflow-x: hidden; }',
+    'h1, h2, h3 { line-height: 1.15; margin: 0 0 .5em; letter-spacing: -.02em; }',
+    'h1 { font-size: clamp(2rem, 6vw, 4.2rem); font-weight: 800; }',
+    'h2 { font-size: clamp(1.4rem, 3vw, 2.2rem); font-weight: 700; }',
+    'p { color: var(--muted); line-height: 1.65; }',
+    'button { font: inherit; font-weight: 600; cursor: pointer; border: 0;',
+    '  border-radius: var(--radius); padding: .8rem 1.4rem;',
+    '  background: var(--primary); color: #00122e; }',
+    'button:hover { filter: brightness(1.1); }'
+  ].join('\n');
 }
 
-function complexInfra(target, presetId){
-  const F = {};
-  const feats = PRESETS[presetId]?.features || [];
-  if(target === 'single'){
-    F['scene-infra.js'] = `/* Auto-generated 3D infrastructure — import and use, don't rewrite. */
-import * as THREE from 'https://esm.sh/three@0.160.0';
-import { OrbitControls } from 'https://esm.sh/three@0.160.0/examples/jsm/controls/OrbitControls.js';
-import { EffectComposer } from 'https://esm.sh/three@0.160.0/examples/jsm/postprocessing/EffectComposer.js';
-import { RenderPass } from 'https://esm.sh/three@0.160.0/examples/jsm/postprocessing/RenderPass.js';
-import { UnrealBloomPass } from 'https://esm.sh/three@0.160.0/examples/jsm/postprocessing/UnrealBloomPass.js';
-import { OutputPass } from 'https://esm.sh/three@0.160.0/examples/jsm/postprocessing/OutputPass.js';
-
-export function createRenderer(canvas){
-  const renderer = new THREE.WebGLRenderer({canvas, antialias:true, alpha:true});
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
-  renderer.setSize(innerWidth, innerHeight);
-  renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.1;
-  return renderer;
-}
-export function createComposer(renderer, scene, camera){
-  const c = new EffectComposer(renderer);
-  c.addPass(new RenderPass(scene, camera));
-  const bloom = new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), 0.9, 0.5, 0.2);
-  c.addPass(bloom);
-  c.addPass(new OutputPass());
-  return {composer: c, bloom};
-}
-export function createParticleField(count=6000, radius=30){
-  const g = new THREE.BufferGeometry();
-  const pos = new Float32Array(count * 3), col = new Float32Array(count * 3);
-  for(let i = 0; i < count; i++){
-    const r = radius * Math.cbrt(Math.random());
-    const th = Math.random() * Math.PI * 2;
-    const ph = Math.acos(2 * Math.random() - 1);
-    pos[i*3] = r * Math.sin(ph) * Math.cos(th);
-    pos[i*3+1] = r * Math.cos(ph);
-    pos[i*3+2] = r * Math.sin(ph) * Math.sin(th);
-    const c = new THREE.Color().setHSL(0.55 + Math.random() * 0.15, 0.7, 0.5 + Math.random() * 0.3);
-    col[i*3] = c.r; col[i*3+1] = c.g; col[i*3+2] = c.b;
-  }
-  g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-  g.setAttribute('color', new THREE.BufferAttribute(col, 3));
-  const m = new THREE.PointsMaterial({size: 0.08, vertexColors: true, transparent: true,
-    blending: THREE.AdditiveBlending, depthWrite: false});
-  return new THREE.Points(g, m);
-}
-export function createInstancedBoxes(count, spread, size){
-  const geo = new THREE.BoxGeometry(size, size, size);
-  const mat = new THREE.MeshStandardMaterial({color: 0x5b8cff, roughness: 0.4, metalness: 0.6});
-  const mesh = new THREE.InstancedMesh(geo, mat, count);
-  const d = new THREE.Object3D();
-  for(let i = 0; i < count; i++){
-    d.position.set((Math.random()-0.5)*spread, (Math.random()-0.5)*spread*0.4, (Math.random()-0.5)*spread);
-    d.rotation.set(Math.random()*Math.PI, Math.random()*Math.PI, 0);
-    d.scale.setScalar(0.5 + Math.random());
-    d.updateMatrix(); mesh.setMatrixAt(i, d.matrix);
-  }
-  mesh.instanceMatrix.needsUpdate = true;
-  return mesh;
-}
-export function noiseShader(){
-  return {
-    vertex: \`
-      varying vec2 vUv; varying vec3 vPos;
-      void main(){ vUv = uv; vPos = position;
-        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }\`,
-    fragment: \`
-      uniform float uTime; varying vec2 vUv; varying vec3 vPos;
-      float hash(vec2 p){return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453);}
-      float noise(vec2 p){vec2 i = floor(p), f = fract(p); f = f*f*(3.0-2.0*f);
-        return mix(mix(hash(i), hash(i+vec2(1,0)), f.x),
-                   mix(hash(i+vec2(0,1)), hash(i+vec2(1,1)), f.x), f.y);}
-      void main(){
-        float n = noise(vUv*4.0 + uTime*0.15);
-        vec3 col = mix(vec3(0.05,0.08,0.14), vec3(0.35,0.55,0.95), n);
-        gl_FragColor = vec4(col, 1.0); }\`
-  };
-}
-`;
-    if(feats.includes('scroll-choreography')){
-      F['scroll-rig.js'] = `/* Scroll-driven camera rig — GSAP ScrollTrigger + fallback. */
-import * as THREE from 'https://esm.sh/three@0.160.0';
-let gsap, ScrollTrigger;
-try{
-  gsap = (await import('https://esm.sh/gsap@3.12.5')).gsap;
-  ScrollTrigger = (await import('https://esm.sh/gsap@3.12.5/ScrollTrigger')).ScrollTrigger;
-  gsap.registerPlugin(ScrollTrigger);
-}catch(e){ console.warn('GSAP unavailable', e); }
-
-export function createScrollRig(camera, scene){
-  const state = {progress: 0};
-  if(!gsap){
-    addEventListener('scroll', () => {
-      const max = document.body.scrollHeight - innerHeight;
-      state.progress = max > 0 ? scrollY / max : 0;
-      camera.position.z = 12 - state.progress * 22;
-      camera.lookAt(0, 0, 0);
-    });
-    return state;
-  }
-  gsap.timeline({scrollTrigger:{trigger: document.body, start: 'top top',
-    end: 'bottom bottom', scrub: 1.2}})
-    .to(camera.position, {z: 12, y: 4, x: 0, ease: 'power2.inOut'}, 0)
-    .to(camera.position, {z: -8, y: 1, x: 6, ease: 'power2.inOut'}, 0.5)
-    .to(camera.rotation, {y: Math.PI * 0.6, ease: 'power2.inOut'}, 0.5);
-  ScrollTrigger.create({trigger: document.body, start: 'top top', end: 'bottom bottom',
-    onUpdate: s => { state.progress = s.progress; }});
-  return state;
-}
-`;
-    }
-    if(feats.includes('physics')){
-      F['physics.js'] = `/* Verlet physics engine — auto-generated. */
-import * as THREE from 'https://esm.sh/three@0.160.0';
-
-export class Particle {
-  constructor(x, y, z){ this.pos = new THREE.Vector3(x, y, z); this.prev = this.pos.clone(); this.pinned = false; }
-}
-export class Constraint {
-  constructor(a, b, rest){ this.a = a; this.b = b; this.rest = rest; }
-  solve(){
-    const d = this.a.pos.clone().sub(this.b.pos);
-    const dist = d.length();
-    if(dist === 0) return;
-    const diff = (dist - this.rest) / dist * 0.5;
-    d.multiplyScalar(diff);
-    if(!this.a.pinned) this.a.pos.sub(d);
-    if(!this.b.pinned) this.b.pos.add(d);
-  }
-}
-export class VerletSystem {
-  constructor({gravity = -9.8, damping = 0.99, iterations = 3} = {}){
-    this.particles = []; this.constraints = [];
-    this.gravity = gravity; this.damping = damping; this.iterations = iterations;
-  }
-  addParticle(p){ this.particles.push(p); return p; }
-  addConstraint(a, b, rest){ this.constraints.push(new Constraint(a, b, rest ?? a.pos.distanceTo(b.pos))); }
-  step(dt){
-    const acc = new THREE.Vector3(0, this.gravity, 0);
-    for(const p of this.particles){
-      if(p.pinned) continue;
-      const vel = p.pos.clone().sub(p.prev).multiplyScalar(this.damping);
-      p.prev.copy(p.pos);
-      p.pos.add(vel).add(acc.clone().multiplyScalar(dt * dt));
-    }
-    for(let i = 0; i < this.iterations; i++){
-      for(const c of this.constraints) c.solve();
-    }
-  }
-}
-`;
-    }
-  }
-  if(target === 'vite'){
-    F['src/scene/PostFX.tsx'] = `import { EffectComposer, Bloom, Vignette } from '@react-three/postprocessing';
-export function PostFX(){
-  return <EffectComposer>
-    <Bloom luminanceThreshold={0.25} luminanceSmoothing={0.9} intensity={1.4}/>
-    <Vignette offset={0.35} darkness={0.6}/>
-  </EffectComposer>;
-}
-`;
-    if(feats.includes('particles')){
-      F['src/scene/Particles.tsx'] = `import { useMemo, useRef } from 'react';
-import * as THREE from 'three';
-import { useFrame } from '@react-three/fiber';
-export function Particles({count = 6000, radius = 30}){
-  const ref = useRef<THREE.Points>(null!);
-  const geo = useMemo(() => {
-    const g = new THREE.BufferGeometry();
-    const pos = new Float32Array(count * 3);
-    for(let i = 0; i < count; i++){
-      const r = radius * Math.cbrt(Math.random());
-      const th = Math.random() * Math.PI * 2;
-      const ph = Math.acos(2 * Math.random() - 1);
-      pos[i*3] = r * Math.sin(ph) * Math.cos(th);
-      pos[i*3+1] = r * Math.cos(ph);
-      pos[i*3+2] = r * Math.sin(ph) * Math.sin(th);
-    }
-    g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-    return g;
-  }, [count, radius]);
-  useFrame((_, d) => { if(ref.current) ref.current.rotation.y += d * 0.04; });
-  return <points ref={ref} geometry={geo}>
-    <pointsMaterial size={0.08} color="#7aa2ff" transparent opacity={0.8}
-      blending={THREE.AdditiveBlending} depthWrite={false}/>
-  </points>;
-}
-`;
-    }
-    if(feats.includes('scroll-choreography')){
-      F['src/scene/ScrollRig.tsx'] = `import { useRef } from 'react';
-import { useFrame } from '@react-three/fiber';
-import { useScroll } from '@react-three/drei';
-export function ScrollRig({children}: {children: React.ReactNode}){
-  const group = useRef<THREE.Group>(null!);
-  const data = useScroll();
-  useFrame(() => {
-    if(!group.current) return;
-    group.current.rotation.y = data.range(0, 1, 0.2) * 0.8;
-    group.current.position.z = data.range(0, 1, 0.1) * -6;
-  });
-  return <group ref={group}>{children}</group>;
-}
-`;
-    }
-    F['src/shaders/noise.ts'] = `export const noiseFrag = \`
-uniform float uTime; varying vec2 vUv;
-float hash(vec2 p){return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453);}
-float noise(vec2 p){vec2 i = floor(p), f = fract(p); f = f*f*(3.0-2.0*f);
-  return mix(mix(hash(i), hash(i+vec2(1,0)), f.x),
-             mix(hash(i+vec2(0,1)), hash(i+vec2(1,1)), f.x), f.y);}
-void main(){ float n = noise(vUv*4.0 + uTime*0.15);
-  gl_FragColor = vec4(mix(vec3(0.05,0.08,0.14), vec3(0.35,0.55,0.95), n), 1.0);}\`;
-`;
-  }
-  return F;
+function sceneInfraJS(){
+  return [
+    '// Auto-generated 3D infrastructure — import and use.',
+    'import * as THREE from "https://esm.sh/three@0.160.0";',
+    'import { OrbitControls } from "https://esm.sh/three@0.160.0/examples/jsm/controls/OrbitControls.js";',
+    'import { EffectComposer } from "https://esm.sh/three@0.160.0/examples/jsm/postprocessing/EffectComposer.js";',
+    'import { RenderPass } from "https://esm.sh/three@0.160.0/examples/jsm/postprocessing/RenderPass.js";',
+    'import { UnrealBloomPass } from "https://esm.sh/three@0.160.0/examples/jsm/postprocessing/UnrealBloomPass.js";',
+    'import { OutputPass } from "https://esm.sh/three@0.160.0/examples/jsm/postprocessing/OutputPass.js";',
+    '',
+    'export function createRenderer(canvas) {',
+    '  var r = new THREE.WebGLRenderer({canvas: canvas, antialias: true, alpha: true});',
+    '  r.setPixelRatio(Math.min(devicePixelRatio, 2));',
+    '  r.setSize(innerWidth, innerHeight);',
+    '  r.toneMapping = THREE.ACESFilmicToneMapping;',
+    '  r.toneMappingExposure = 1.1;',
+    '  return r;',
+    '}',
+    '',
+    'export function createComposer(renderer, scene, camera) {',
+    '  var c = new EffectComposer(renderer);',
+    '  c.addPass(new RenderPass(scene, camera));',
+    '  c.addPass(new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), 0.9, 0.5, 0.2));',
+    '  c.addPass(new OutputPass());',
+    '  return c;',
+    '}',
+    '',
+    'export function createParticles(count, radius) {',
+    '  count = count || 6000; radius = radius || 30;',
+    '  var g = new THREE.BufferGeometry();',
+    '  var pos = new Float32Array(count * 3);',
+    '  var col = new Float32Array(count * 3);',
+    '  for(var i = 0; i < count; i++) {',
+    '    var r = radius * Math.cbrt(Math.random());',
+    '    var th = Math.random() * Math.PI * 2;',
+    '    var ph = Math.acos(2 * Math.random() - 1);',
+    '    pos[i*3] = r * Math.sin(ph) * Math.cos(th);',
+    '    pos[i*3+1] = r * Math.cos(ph);',
+    '    pos[i*3+2] = r * Math.sin(ph) * Math.sin(th);',
+    '    var c = new THREE.Color().setHSL(0.55 + Math.random() * 0.15, 0.7, 0.5 + Math.random() * 0.3);',
+    '    col[i*3] = c.r; col[i*3+1] = c.g; col[i*3+2] = c.b;',
+    '  }',
+    '  g.setAttribute("position", new THREE.BufferAttribute(pos, 3));',
+    '  g.setAttribute("color", new THREE.BufferAttribute(col, 3));',
+    '  var m = new THREE.PointsMaterial({size: 0.08, vertexColors: true, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false});',
+    '  return new THREE.Points(g, m);',
+    '}',
+    '',
+    'export { THREE, OrbitControls };'
+  ].join('\n');
 }
 
-function baseScaffold(target, prd, pl){
-  const name = pl.projectName || 'app';
-  const F = {};
-  if(target === 'single'){
-    F['tokens.css'] = tokensCSS(prd.design);
-    F['README.md'] = `# ${pl.projectName}\n\n${pl.summary || ''}\n\nOpen \`index.html\`. No build step.\n`;
-  }
-  if(target === 'vite'){
-    F['tokens.css'] = tokensCSS(prd.design);
+function baseFiles(tgt, design){
+  var F = {};
+  if(tgt === 'single'){
+    F['tokens.css'] = tokensCSS(design);
+    F['scene-infra.js'] = sceneInfraJS();
+    F['README.md'] = '# Project\n\nOpen index.html in a browser. No build step.\n';
+  } else if(tgt === 'vite'){
+    F['tokens.css'] = tokensCSS(design);
     F['package.json'] = JSON.stringify({
-      name, private: true, version: '0.0.0', type: 'module',
+      name: 'app', private: true, version: '0.0.0', type: 'module',
       scripts: {dev: 'vite', build: 'vite build', preview: 'vite preview'},
-      dependencies: {react: '^18.3.1', 'react-dom': '^18.3.1', three: '^0.160.0',
-        '@react-three/fiber': '^8.15.0', '@react-three/drei': '^9.88.0',
-        '@react-three/postprocessing': '^2.16.0', gsap: '^3.12.5'},
-      devDependencies: {'@vitejs/plugin-react': '^4.2.1', vite: '^5.2.0',
-        typescript: '^5.4.5', '@types/react': '^18.3.0',
-        '@types/react-dom': '^18.3.0', '@types/three': '^0.160.0'}
+      dependencies: {
+        react: '^18.3.1', 'react-dom': '^18.3.1',
+        three: '^0.160.0', '@react-three/fiber': '^8.15.0',
+        '@react-three/drei': '^9.88.0'
+      },
+      devDependencies: {
+        '@vitejs/plugin-react': '^4.2.1',
+        vite: '^5.2.0', typescript: '^5.4.5',
+        '@types/react': '^18.3.0', '@types/react-dom': '^18.3.0',
+        '@types/three': '^0.160.0'
+      }
     }, null, 2);
-    F['vite.config.ts'] = `import { defineConfig } from 'vite'
-import react from '@vitejs/plugin-react'
-export default defineConfig({plugins: [react()], base: './',
-  build: {outDir: 'dist', chunkSizeWarningLimit: 1500}})
-`;
-    F['tsconfig.json'] = JSON.stringify({
-      compilerOptions: {target: 'ES2020', useDefineForClassFields: true,
-        lib: ['ES2020','DOM','DOM.Iterable'], module: 'ESNext',
-        skipLibCheck: true, moduleResolution: 'bundler',
-        allowImportingTsExtensions: true, resolveJsonModule: true,
-        isolatedModules: true, noEmit: true, jsx: 'react-jsx', strict: true},
-      include: ['src']
-    }, null, 2);
-    F['index.html'] = `<!doctype html><html lang="en"><head><meta charset="utf-8"/>
-<meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>${pl.projectName}</title>
-<link rel="stylesheet" href="/tokens.css"/></head>
-<body><div id="root"></div><script type="module" src="/src/main.tsx"></script></body></html>
-`;
-    F['src/main.tsx'] = `import React from 'react'
-import ReactDOM from 'react-dom/client'
-import App from './App'
-import '../tokens.css'
-ReactDOM.createRoot(document.getElementById('root')!).render(
-  <React.StrictMode><App /></React.StrictMode>)
-`;
-    F['.gitignore'] = 'node_modules\ndist\n.DS_Store\n';
-    F['.github/workflows/deploy.yml'] = `name: Deploy
-on: {push: {branches: [main]}, workflow_dispatch:}
-permissions: {contents: read, pages: write, id-token: write}
-jobs:
-  build:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with: {node-version: '20'}
-      - run: npm install --no-audit --no-fund
-      - run: npm run build
-      - uses: actions/upload-pages-artifact@v3
-        with: {path: dist}
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    environment: {name: github-pages}
-    steps:
-      - uses: actions/deploy-pages@v4
-`;
-    F['README.md'] = `# ${pl.projectName}\n\n${pl.summary || ''}\n\n\`npm install && npm run dev\`\n`;
-  }
-  if(target === 'android'){
-    const pkg = name.replace(/[^a-zA-Z0-9]/g, '').toLowerCase();
-    F['settings.gradle.kts'] = `pluginManagement { repositories { google(); mavenCentral(); gradlePluginPortal() } }
-dependencyResolutionManagement { repositories { google(); mavenCentral() } }
-rootProject.name = "${name.replace(/[^a-zA-Z0-9]/g, '')}"
-include(":app")
-`;
-    F['build.gradle.kts'] = `plugins {
-  id("com.android.application") version "8.5.2" apply false
-  id("org.jetbrains.kotlin.android") version "1.9.24" apply false
-}
-`;
-    F['gradle.properties'] = 'android.useAndroidX=true\nkotlin.code.style=official\norg.gradle.jvmargs=-Xmx2048m\n';
-    F['app/build.gradle.kts'] = `plugins { id("com.android.application"); id("org.jetbrains.kotlin.android") }
-android {
-  namespace = "com.example.${pkg}"; compileSdk = 34
-  defaultConfig { applicationId = "com.example.${pkg}"; minSdk = 24; targetSdk = 34; versionCode = 1; versionName = "1.0" }
-  buildTypes { release { isMinifyEnabled = false } }
-  compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }
-  kotlinOptions { jvmTarget = "17" }; buildFeatures { compose = true }
-  composeOptions { kotlinCompilerExtensionVersion = "1.5.14" }
-}
-dependencies {
-  implementation(platform("androidx.compose:compose-bom:2024.09.00"))
-  implementation("androidx.activity:activity-compose:1.9.2")
-  implementation("androidx.compose.ui:ui"); implementation("androidx.compose.ui:ui-graphics")
-  implementation("androidx.compose.material3:material3")
-  implementation("androidx.compose.material:material-icons-extended")
-  implementation("androidx.lifecycle:lifecycle-runtime-compose:2.8.5")
-}
-`;
-    F['app/src/main/AndroidManifest.xml'] = `<?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
-  <application android:allowBackup="true" android:label="@string/app_name"
-    android:theme="@style/Theme.App" android:supportsRtl="true">
-    <activity android:name=".MainActivity" android:exported="true"
-      android:theme="@style/Theme.App">
-      <intent-filter><action android:name="android.intent.action.MAIN"/>
-      <category android:name="android.intent.category.LAUNCHER"/></intent-filter>
-    </activity>
-  </application></manifest>
-`;
-    F['app/src/main/res/values/themes.xml'] = `<resources><style name="Theme.App" parent="android:Theme.Material.NoActionBar">
-<item name="android:statusBarColor">#0B0F16</item>
-<item name="android:windowBackground">#0B0F16</item></style></resources>`;
-    F['.github/workflows/build-apk.yml'] = `name: Build APK
-on: {push: {branches: [main]}, workflow_dispatch:}
-jobs:
-  build:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
-        with: {distribution: temurin, java-version: '17'}
-      - uses: gradle/actions/setup-gradle@v4
-        with: {gradle-version: '8.7'}
-      - run: gradle assembleDebug --no-daemon
-      - uses: actions/upload-artifact@v4
-        with: {name: debug-apk, path: app/build/outputs/apk/debug/*.apk}
-`;
-    F['.gitignore'] = '.gradle\nbuild\nlocal.properties\n*.iml\n';
-    F['README.md'] = `# ${pl.projectName}\n\n${pl.summary || ''}\n\nPush → Actions → \`debug-apk\`.\n`;
+    F['vite.config.ts'] = [
+      'import { defineConfig } from "vite";',
+      'import react from "@vitejs/plugin-react";',
+      'export default defineConfig({plugins: [react()], base: "./"});'
+    ].join('\n');
+    F['index.html'] = [
+      '<!doctype html>',
+      '<html lang="en">',
+      '<head>',
+      '  <meta charset="utf-8">',
+      '  <meta name="viewport" content="width=device-width,initial-scale=1">',
+      '  <title>App</title>',
+      '</head>',
+      '<body>',
+      '  <div id="root"></div>',
+      '  <script type="module" src="/src/main.tsx"></script>',
+      '</body>',
+      '</html>'
+    ].join('\n');
+    F['src/main.tsx'] = [
+      'import React from "react";',
+      'import ReactDOM from "react-dom/client";',
+      'import App from "./App";',
+      'import "../tokens.css";',
+      'ReactDOM.createRoot(document.getElementById("root")!).render(',
+      '  <React.StrictMode><App /></React.StrictMode>);'
+    ].join('\n');
   }
   return F;
 }
 
 /* ═══════════════════════════════════════════════════════════
-   14 · WAVE SCHEDULER
+   WAVE SCHEDULER
    ═══════════════════════════════════════════════════════════ */
-function waves(list){
-  const rest = list.slice(), done = new Set(), out = []; let guard = 0;
-  while(rest.length && guard++ < 60){
-    const paths = new Set(list.map(f => f.path));
-    const ready = rest.filter(f => (f.deps || []).every(d => done.has(d) || !paths.has(d)));
-    if(!ready.length){ out.push(rest.map(f => f.path)); break; }
-    out.push(ready.map(f => f.path));
-    ready.forEach(f => { done.add(f.path); rest.splice(rest.indexOf(f), 1); });
+function orderWaves(fileList){
+  var remaining = fileList.slice();
+  var done = {};
+  var waves = [];
+  var guard = 0;
+  while(remaining.length && guard++ < 40){
+    var allPaths = {};
+    fileList.forEach(function(f){ allPaths[f.path] = true; });
+    var ready = remaining.filter(function(f){
+      var deps = f.deps || [];
+      return deps.every(function(d){ return done[d] || !allPaths[d]; });
+    });
+    if(!ready.length){
+      waves.push(remaining.map(function(f){ return f.path; }));
+      break;
+    }
+    waves.push(ready.map(function(f){ return f.path; }));
+    ready.forEach(function(f){
+      done[f.path] = true;
+      remaining.splice(remaining.indexOf(f), 1);
+    });
   }
-  return out;
+  return waves;
 }
-async function pool(items, limit, fn){
-  const q = items.slice(); const runners = [];
-  for(let i = 0; i < Math.min(limit, items.length); i++){
-    runners.push((async () => {
-      while(q.length){ const it = q.shift(); await fn(it); }
+
+async function runPool(items, limit, fn){
+  var q = items.slice();
+  var runners = [];
+  for(var i = 0; i < Math.min(limit, items.length); i++){
+    runners.push((async function(){
+      while(q.length){ await fn(q.shift()); }
     })());
   }
   await Promise.all(runners);
 }
 
 /* ═══════════════════════════════════════════════════════════
-   15 · PROCESS TRACKING
+   PROMPTS
    ═══════════════════════════════════════════════════════════ */
-function newProcess(task, tgt, md, pr){
-  const p = {
-    id: 'proc-' + Date.now(),
-    task, target: tgt, mode: md, preset: pr,
-    projectName: 'pending',
-    status: 'running',
-    stage: 'brief',
-    stages: {},
-    startedAt: Date.now(),
-    completedAt: null,
-    duration: null,
-    tokens: {in: 0, out: 0},
-    files: null,
-    brief: null,
-    plan: null,
-    materials: MATERIALS.map(m => ({name: m.name, size: m.size, category: m.category,
-      dim: m.meta.dim, dur: m.meta.dur})),
-    defects: null,
-    error: null
-  };
-  PROCESSES.unshift(p);
-  CURRENT_PROC = p;
-  saveProcesses();
-  renderProcesses();
-  return p;
+var SYS_BRIEF = 'You are a product manager. Output ONLY valid JSON, no prose, no markdown.';
+var SYS_ARCH = 'You are a software architect. Output ONLY valid JSON, no prose, no markdown.';
+var SYS_BUILD = 'You are a senior engineer. Write COMPLETE working code — no placeholders, no TODOs, no stubs. Output ONLY the raw file content, no markdown fences, no explanation.';
+var SYS_REVIEW = 'You are a code reviewer. Output ONLY valid JSON, no prose.';
+
+function archPrompt(b, tgt){
+  var rules = tgt === 'single'
+    ? 'Single HTML 3D site. Hand-written files: index.html, styles.css, app.js. app.js imports scene-infra.js for 3D utilities. Must run by double-clicking index.html. tokens.css, scene-infra.js, README.md are auto-generated — do NOT list them.'
+    : 'React + Vite + TypeScript. Hand-written files: src/App.tsx, src/index.css, and components/scenes. src/main.tsx, index.html, package.json, vite.config.ts, tokens.css are auto-generated — do NOT list them.';
+  return 'Design the file structure for this product.\n\n' +
+    'BRIEF:\n' + JSON.stringify(b).slice(0, 2200) + '\n\n' +
+    'TARGET: ' + rules + '\n\n' +
+    'Return ONLY JSON:\n' +
+    '{\n' +
+    '  "projectName": "kebab-case",\n' +
+    '  "stack": "one line",\n' +
+    '  "summary": "one line",\n' +
+    '  "files": [\n' +
+    '    {"path":"relative path","desc":"what this file must contain",' +
+    '"exports":["symbols"],"deps":["imports"],"size":"S|M|L|XL"}\n' +
+    '  ],\n' +
+    '  "acceptance": ["3-5 checks"]\n' +
+    '}\n\n' +
+    'Constraints: 3-8 files. Every file must be imported or be an entry point. ' +
+    'Dependencies must reference paths in the list.';
 }
 
-function procStageStart(name){
-  if(!CURRENT_PROC) return;
-  CURRENT_PROC.stage = name;
-  CURRENT_PROC.stages[name] = {
-    status: 'running',
-    startedAt: Date.now(),
-    endedAt: null,
-    duration: null,
-    model: null
-  };
-  saveProcesses();
-  renderProcesses();
-}
-function procStageEnd(name, status='ok', model){
-  if(!CURRENT_PROC) return;
-  const s = CURRENT_PROC.stages[name];
-  if(!s) return;
-  s.status = status;
-  s.endedAt = Date.now();
-  s.duration = s.endedAt - s.startedAt;
-  if(model) s.model = model;
-  saveProcesses();
-  renderProcesses();
-}
-function procDone(status, error){
-  if(!CURRENT_PROC) return;
-  CURRENT_PROC.status = status;
-  CURRENT_PROC.completedAt = Date.now();
-  CURRENT_PROC.duration = CURRENT_PROC.completedAt - CURRENT_PROC.startedAt;
-  if(error) CURRENT_PROC.error = error;
-  if(CURRENT_PROC.brief) CURRENT_PROC.brief = brief;
-  if(CURRENT_PROC.plan) CURRENT_PROC.plan = plan;
-  if(files) CURRENT_PROC.files = files;
-  saveProcesses();
-  renderProcesses();
-}
-
-function saveProcesses(){
-  try{
-    const data = PROCESSES.map(p => {
-      const copy = {...p};
-      if(copy.files){
-        const f2 = {};
-        for(const [k, v] of Object.entries(copy.files)){
-          f2[k] = v.length > 80000 ? v.slice(0, 80000) + '\n/* …truncated for storage… */' : v;
-        }
-        copy.files = f2;
-      }
-      return copy;
-    });
-    localStorage.setItem('af4-procs', JSON.stringify(data));
-  }catch(e){
-    console.warn('Processes not persisted:', e.message);
-  }
-}
-function loadProcesses(){
-  try{
-    const data = JSON.parse(localStorage.getItem('af4-procs') || '[]');
-    data.forEach(p => {
-      if(!PROCESSES.find(x => x.id === p.id)) PROCESSES.push(p);
-    });
-  }catch(e){}
-}
-function clearProcesses(){
-  for(let i = PROCESSES.length - 1; i >= 0; i--){
-    if(PROCESSES[i].status !== 'running') PROCESSES.splice(i, 1);
-  }
-  saveProcesses();
-  renderProcesses();
+function buildPrompt(b, pl, f, contracts, tgt){
+  var tgtRule = tgt === 'single'
+    ? 'Single HTML. app.js can import three from https://esm.sh/three@0.160.0 and infrastructure from ./scene-infra.js. No other imports.'
+    : 'React + TS. Imports from react / three / @react-three/fiber / @react-three/drei only.';
+  return 'PROJECT: ' + pl.projectName + ' — ' + (pl.summary || '') + '\n' +
+    'STACK: ' + (pl.stack || '') + '\n' +
+    'TARGET: ' + tgtRule + '\n\n' +
+    'DESIGN (use CSS vars from tokens.css, don\'t hardcode hex):\n' +
+    JSON.stringify(b.design || {}).slice(0, 500) + '\n\n' +
+    'BRIEF:\n' + JSON.stringify({pages: b.pages, features: b.features}).slice(0, 1600) + '\n\n' +
+    'ACCEPTANCE:\n' + (b.acceptance || []).map(function(a, i){
+      return (i+1) + '. ' + a;
+    }).join('\n') + '\n\n' +
+    'FILE: ' + f.path + '\n' +
+    'PURPOSE: ' + f.desc + '\n' +
+    'EXPORTS: ' + ((f.exports || []).join(', ') || '—') + '\n' +
+    'IMPORTS: ' + ((f.deps || []).join(', ') || 'none') + '\n\n' +
+    'SIBLING CONTRACTS (names only — do not re-declare):\n' +
+    contracts.slice(0, 1600) + '\n\n' +
+    'RULES:\n' +
+    '- Write the COMPLETE file\n' +
+    '- No TODO, no stub functions, no "rest of code here"\n' +
+    '- Every function implemented\n' +
+    '- No unused imports\n' +
+    '- Handle loading/error/empty states in UI\n' +
+    '- Accessible (real buttons, alt text, aria labels, focus styles)\n' +
+    '- Responsive (works at 375px and 1440px)\n' +
+    '- Output ONLY the file content';
 }
 
 /* ═══════════════════════════════════════════════════════════
-   16 · PROCESS UI
+   PIPELINE
+   ═══════════════════════════════════════════════════════════ */
+async function run(){
+  var task = $('task').value.trim();
+  if(!task){ say('system', 'Enter a task first', 'err'); return; }
+  var hasKey = Object.keys(keys).some(function(k){ return keys[k]; });
+  if(!hasKey){ say('system', 'Add at least one API key', 'err'); return; }
+
+  target = document.querySelector('input[name="tgt"]:checked').value;
+
+  $('go').disabled = true;
+  $('out').style.display = 'none';
+  $('chat').innerHTML = '';
+  prog(0, '');
+  stat('running', 'run');
+  say('user', task);
+
+  current = {
+    id: 'proc-' + Date.now(),
+    task: task, target: target,
+    projectName: 'pending',
+    status: 'running',
+    stage: 'brief',
+    startedAt: Date.now(),
+    files: null, brief: null, plan: null, error: null
+  };
+  processes.unshift(current);
+  renderProcesses();
+
+  try{
+    /* BRIEF */
+    prog(5, 'Briefing…');
+    current.stage = 'brief';
+    var b = await callRole('planner', SYS_BRIEF,
+      'Turn this request into a buildable product brief.\nRequest: ' + task + '\n\n' +
+      'Return ONLY JSON:\n' +
+      '{\n' +
+      '  "appName":"","tagline":"","pages":[{"name":"","purpose":"","sections":[""]}],\n' +
+      '  "features":[""],\n' +
+      '  "design":{"bg":"#hex","surface":"#hex","primary":"#hex","accent":"#hex",\n' +
+      '    "text":"#hex","muted":"#hex","radius":"14px"},\n' +
+      '  "acceptance":["testable statement"]\n' +
+      '}\n' +
+      '3-5 pages, 4-7 features, 3-5 acceptance criteria. Specific to this product.',
+      1200, 'Brief…');
+    brief = parseJSON(b.text);
+    current.brief = brief;
+    say(b.prov, '📝 ' + brief.appName + ' — ' + brief.tagline, 'ok');
+
+    /* ARCHITECT */
+    prog(12, 'Architecting…');
+    current.stage = 'architect';
+    var arch = await callRole('planner', SYS_ARCH, archPrompt(brief, target), 2500, 'Plan…');
+    plan = parseJSON(arch.text);
+    if(!plan.files || !plan.files.length) throw new Error('empty plan');
+    current.plan = plan;
+    current.projectName = plan.projectName || 'project';
+    say(arch.prov, '🏗 ' + plan.projectName + ' · ' + plan.files.length + ' files', 'ok');
+    plan.files.forEach(function(f){
+      say(arch.prov, '   • ' + f.path + ' (' + (f.size || 'M') + ')', 'mu');
+    });
+
+    /* SCAFFOLD */
+    prog(18, 'Scaffolding…');
+    current.stage = 'scaffold';
+    var base = baseFiles(target, brief.design);
+    say('system', 'Generated ' + Object.keys(base).length + ' scaffold files (0 tokens)', 'ok');
+
+    /* BUILD */
+    prog(22, 'Building…');
+    current.stage = 'build';
+    var out = {};
+    Object.keys(base).forEach(function(k){ out[k] = base[k]; });
+    var waves = orderWaves(plan.files);
+    var contracts = plan.files.map(function(f){
+      return f.path + ': ' + ((f.exports || []).join(', ') || '—');
+    }).join('\n');
+    var done = 0;
+
+    for(var wi = 0; wi < waves.length; wi++){
+      var wave = waves[wi];
+      await runPool(wave, 2, async function(path){
+        var f = null;
+        for(var i = 0; i < plan.files.length; i++){
+          if(plan.files[i].path === path){ f = plan.files[i]; break; }
+        }
+        if(!f) return;
+        var tokMap = {S: 1500, M: 3000, L: 4500, XL: 6000};
+        var tok = tokMap[f.size || 'M'];
+        try{
+          var r = await callRole('builder', SYS_BUILD,
+            buildPrompt(brief, plan, f, contracts, target), tok,
+            'writing ' + path + '…');
+          out[path] = stripCodeFences(r.text);
+        }catch(e){
+          out[path] = '/* generation failed: ' + e.message + ' */';
+          say('system', 'failed ' + path + ': ' + e.message, 'err');
+        }
+        done++;
+        prog(22 + Math.round(done / plan.files.length * 45),
+          'Built ' + done + '/' + plan.files.length);
+      });
+    }
+
+    /* COMPILE CHECK */
+    prog(70, 'Checking…');
+    current.stage = 'compile';
+    var defects = {};
+    Object.keys(out).forEach(function(p){
+      var ext = p.split('.').pop();
+      if(['js','jsx','ts','tsx'].indexOf(ext) >= 0){
+        if(!balanced(out[p])){
+          defects[p] = defects[p] || [];
+          defects[p].push('unbalanced brackets');
+        }
+        if(/\b(TODO|FIXME)\b|implement this|rest of (the )?(code|file)/i.test(out[p])){
+          defects[p] = defects[p] || [];
+          defects[p].push('contains placeholder markers');
+        }
+      }
+    });
+    var bad = Object.keys(defects);
+    if(bad.length){
+      say('system', '⚠ ' + bad.length + ' file(s) need repair:', 'err');
+      bad.forEach(function(p){
+        say('system', '   ' + p + ' → ' + defects[p][0], 'err');
+      });
+    } else {
+      say('system', '✓ All files parse, no placeholders', 'ok');
+    }
+
+    /* REVIEW */
+    prog(78, 'Reviewing…');
+    current.stage = 'review';
+    try{
+      var digest = Object.keys(out).filter(function(p){
+        return !base[p];
+      }).map(function(p){
+        return '### ' + p + '\n' + out[p].slice(0, 300).replace(/\s+/g, ' ') + '…';
+      }).join('\n');
+      var rv = await callRole('reviewer', SYS_REVIEW,
+        'Project: ' + plan.projectName + '\n' +
+        'Target: ' + target + '\n' +
+        'Compile errors: ' + JSON.stringify(defects) + '\n\n' +
+        'Digest:\n' + digest.slice(0, 9000) + '\n\n' +
+        'Find highest-impact defects: broken imports, missing exports, ' +
+        'unimplemented features, a11y failures, layout overflow.\n' +
+        'Return ONLY JSON:\n' +
+        '{"defects":[{"path":"","issue":"","fix":"one-sentence instruction"}]}\n' +
+        'Max 6. Only real defects.',
+        2000, 'Review…');
+      var rvJson = parseJSON(rv.text);
+      var list = (rvJson.defects || []).slice(0, 6);
+      if(list.length){
+        say(rv.prov, '🔎 ' + list.length + ' defect(s):', 'ok');
+        list.forEach(function(d){
+          say(rv.prov, '   ' + d.path + ' — ' + d.issue, 'mu');
+          defects[d.path] = defects[d.path] || [];
+          defects[d.path].push(d.fix);
+        });
+      } else {
+        say(rv.prov, '✓ Review clean', 'ok');
+      }
+    }catch(e){
+      say('system', 'Review skipped: ' + e.message, 'err');
+    }
+
+    /* REPAIR */
+    prog(85, 'Repairing…');
+    current.stage = 'repair';
+    var toFix = Object.keys(defects);
+    var fixed = 0;
+    if(toFix.length){
+      await runPool(toFix, 2, async function(p){
+        if(!out[p]) return;
+        try{
+          var problems = defects[p].map(function(x, i){
+            return (i+1) + '. ' + x;
+          }).join('\n');
+          var r = await callRole('fixer', SYS_BUILD,
+            'Fix this file. Apply every listed problem. Keep everything else identical. Output ONLY the full corrected file.\n\n' +
+            'FILE: ' + p + '\n' +
+            'PROBLEMS:\n' + problems + '\n\n' +
+            'CURRENT CONTENT:\n' + out[p].slice(0, 12000),
+            4500, 'fix ' + p + '…');
+          var next = stripCodeFences(r.text);
+          if(balanced(next)){
+            out[p] = next;
+            fixed++;
+            say(r.prov, '🩹 ' + p + ' repaired', 'ok');
+          } else {
+            say(r.prov, '✗ ' + p + ' still broken', 'err');
+          }
+        }catch(e){
+          say('system', 'repair failed ' + p + ': ' + e.message, 'err');
+        }
+      });
+    }
+    if(toFix.length) say('system', 'Repaired ' + fixed + '/' + toFix.length, 'ok');
+
+    /* PACKAGE */
+    prog(100, 'Done');
+    current.stage = 'package';
+    files = out;
+    current.files = out;
+    current.status = 'complete';
+    current.duration = Date.now() - current.startedAt;
+
+    renderFiles();
+    $('out').style.display = '';
+    stat('complete', 'ok');
+    say('system', '✅ ' + Object.keys(files).length + ' files · ' +
+      (JSON.stringify(files).length / 1024).toFixed(1) + ' KB', 'ok');
+    renderProcesses();
+    saveProcesses();
+
+  }catch(e){
+    say('system', '❌ ' + e.message, 'err');
+    stat('failed', 'err');
+    current.status = 'failed';
+    current.error = e.message;
+    current.duration = Date.now() - current.startedAt;
+    renderProcesses();
+    saveProcesses();
+  }finally{
+    $('go').disabled = false;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   OUTPUT
+   ═══════════════════════════════════════════════════════════ */
+function renderFiles(){
+  var root = $('fl');
+  root.innerHTML = '';
+  Object.keys(files).forEach(function(p){
+    var c = files[p];
+    var d = document.createElement('details');
+    d.className = 'f';
+    var s = document.createElement('summary');
+    var pathSpan = document.createElement('span');
+    pathSpan.textContent = p;
+    var szSpan = document.createElement('span');
+    szSpan.className = 'sz';
+    szSpan.textContent = (c.length / 1024).toFixed(1) + ' KB';
+    s.appendChild(pathSpan);
+    s.appendChild(szSpan);
+    var pre = document.createElement('pre');
+    pre.textContent = c;
+    d.appendChild(s);
+    d.appendChild(pre);
+    root.appendChild(d);
+  });
+}
+
+function getHTMLFile(){
+  if(!files) return null;
+  if(files['index.html']) return files['index.html'];
+  var keys2 = Object.keys(files);
+  for(var i = 0; i < keys2.length; i++){
+    if(keys2[i].endsWith('.html')) return files[keys2[i]];
+  }
+  return null;
+}
+
+function inlineHTML(){
+  var h = getHTMLFile();
+  if(!h) return null;
+  if(files['tokens.css']){
+    h = h.replace(/<link[^>]*href=["']\.?\/?tokens\.css["'][^>]*>/i,
+      '<style>\n' + files['tokens.css'] + '\n</style>');
+  }
+  if(files['styles.css']){
+    h = h.replace(/<link[^>]*href=["']\.?\/?styles\.css["'][^>]*>/i,
+      '<style>\n' + files['styles.css'] + '\n</style>');
+  }
+  if(files['scene-infra.js']){
+    h = h.replace(
+      /<script[^>]*src=["']\.?\/?scene-infra\.js["'][^>]*>\s*<\/script>/i,
+      '<script type="module">\n' + files['scene-infra.js'] + '\n</script>');
+  }
+  if(files['app.js']){
+    h = h.replace(
+      /<script[^>]*src=["']\.?\/?app\.js["'][^>]*>\s*<\/script>/i,
+      '<script type="module">\n' + files['app.js'] + '\n</script>');
+  }
+  return h;
+}
+
+async function zipIt(){
+  if(!files) return;
+  var z = new JSZip();
+  var root = z.folder((plan && plan.projectName) || 'project');
+  Object.keys(files).forEach(function(p){ root.file(p, files[p]); });
+  var blob = await z.generateAsync({type: 'blob'});
+  downloadBlob(blob, ((plan && plan.projectName) || 'project') + '.zip');
+  say('system', 'ZIP downloaded', 'ok');
+}
+
+function htmlIt(){
+  var h = inlineHTML();
+  if(!h){ say('system', 'No HTML file', 'err'); return; }
+  var blob = new Blob([h], {type: 'text/html'});
+  downloadBlob(blob, ((plan && plan.projectName) || 'project') + '.html');
+  say('system', 'HTML downloaded — double-click it', 'ok');
+}
+
+function downloadBlob(blob, name){
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement('a');
+  a.href = url;
+  a.download = name;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+/* ═══════════════════════════════════════════════════════════
+   PROCESSES
    ═══════════════════════════════════════════════════════════ */
 function renderProcesses(){
-  const root = document.getElementById('procList');
+  var root = $('procs');
   if(!root) return;
-  if(!PROCESSES.length){
-    root.innerHTML = '<div class="empty">No processes yet. Run a build to see it here.</div>';
+  if(!processes.length){
+    root.innerHTML = '<div class="empty">No processes yet</div>';
     return;
   }
   root.innerHTML = '';
-  PROCESSES.forEach(p => {
-    const el = document.createElement('div');
-    el.className = 'proc-item ' + p.status;
-    const elapsed = p.duration != null
-      ? (p.duration / 1000).toFixed(1) + 's'
-      : p.status === 'running'
-        ? ((Date.now() - p.startedAt) / 1000).toFixed(0) + 's…'
-        : '—';
-    const filesCount = p.files ? Object.keys(p.files).length : 0;
-    const filesSize = p.files
-      ? (Object.values(p.files).reduce((a, b) => a + b.length, 0) / 1024).toFixed(1) + ' KB'
-      : '—';
-    const tokTotal = p.tokens ? (p.tokens.in + p.tokens.out) : 0;
+  processes.forEach(function(p){
+    var el = document.createElement('div');
+    el.className = 'proc';
+    var elapsed = p.duration ? (p.duration / 1000).toFixed(1) + 's' : '—';
+    var statusCls = p.status === 'complete' ? 'ok' :
+      p.status === 'failed' ? 'er' : 'run';
+    var fileCount = p.files ? Object.keys(p.files).length : 0;
 
-    let stageHTML = '';
-    ['brief','architect','scaffold','build','compile','review','repair','package'].forEach(s => {
-      const st = p.stages[s];
-      const cls = st ? st.status : '';
-      stageHTML += `<div class="proc-stage ${cls}">${s}</div>`;
-    });
+    var html = '<div class="proc-head"><div>';
+    html += '<div class="proc-name">' + esc(p.projectName) +
+      ' <span class="badge ' + statusCls + '">' + esc(p.status) + '</span></div>';
+    html += '<div class="proc-task">' + esc(p.task.slice(0, 140)) + '</div>';
+    html += '</div><div class="proc-actions">';
+    html += '<button class="gh" onclick="copyHandoff(\'' + esc(p.id) + '\')">📋 Handoff</button>';
+    if(p.files){
+      html += '<button class="gh" onclick="downloadProcZip(\'' + esc(p.id) + '\')">⬇ ZIP</button>';
+    }
+    html += '<button class="danger" onclick="deleteProc(\'' + esc(p.id) + '\')">✕</button>';
+    html += '</div></div>';
 
-    const statusBadge = p.status === 'running'
-      ? '<span class="badge rn">running</span>'
-      : p.status === 'complete'
-        ? '<span class="badge ok">complete</span>'
-        : '<span class="badge er">failed</span>';
+    html += '<div class="proc-meta">';
+    html += '<span>stage: <b>' + esc(p.stage) + '</b></span>';
+    html += '<span>duration: <b>' + elapsed + '</b></span>';
+    html += '<span>files: <b>' + fileCount + '</b></span>';
+    html += '<span>target: <b>' + esc(p.target) + '</b></span>';
+    html += '</div>';
 
-    // Files (lazy)
-    let filesHTML = '';
-    if(p.files && Object.keys(p.files).length){
-      filesHTML = `<details class="proc-detail">
-        <summary>📁 ${filesCount} files · ${filesSize}</summary>
-        <div class="file-list">`;
-      Object.entries(p.files).forEach(([path, content]) => {
-        filesHTML += `<details class="f">
-          <summary>
-            <span class="p">${escapeHtml(path)}</span>
-            <span class="sz">${(content.length / 1024).toFixed(1)} KB</span>
-            <span class="acts"><button class="gh sm" onclick="copyFile('${escapeAttr(p.id)}','${escapeAttr(path)}')">📋 Copy</button></span>
-          </summary>
-          <pre>${escapeHtml(content.slice(0, 4000))}${content.length > 4000 ? '\n…(' + (content.length - 4000) + ' more chars)' : ''}</pre>
-        </details>`;
-      });
-      filesHTML += '</div></details>';
+    if(p.error){
+      html += '<div class="proc-error">❌ ' + esc(p.error) + '</div>';
     }
 
-    el.innerHTML = `
-      <div class="proc-head">
-        <div>
-          <div class="name">${escapeHtml(p.projectName !== 'pending' ? p.projectName : 'pending…')} ${statusBadge}</div>
-          <div class="task">${escapeHtml(p.task.slice(0, 180))}${p.task.length > 180 ? '…' : ''}</div>
-        </div>
-        <div class="actions">
-          <button class="gh sm" onclick="copyHandoff('${escapeAttr(p.id)}')" title="Copy a markdown bundle to paste into any other AI">📋 Copy for handoff</button>
-          ${p.status === 'failed' ? `<button class="gh sm" onclick="resumeProcess('${escapeAttr(p.id)}')" title="Resume from failed stage">▶ Resume</button>` : ''}
-          ${p.files ? `<button class="gh sm" onclick="downloadProcZip('${escapeAttr(p.id)}')">⬇ ZIP</button>` : ''}
-          <button class="gh sm" onclick="deleteProcess('${escapeAttr(p.id)}')" title="Delete">✕</button>
-        </div>
-      </div>
-      <div class="proc-badges">
-        <span class="badge">${escapeHtml(p.target)}</span>
-        <span class="badge">${escapeHtml(p.mode)}</span>
-        <span class="badge">${escapeHtml(p.preset)}</span>
-        <span class="badge pu">stage: ${escapeHtml(p.stage)}</span>
-      </div>
-      <div class="proc-stages">${stageHTML}</div>
-      <div class="proc-meta">
-        <div class="m"><div class="l">Duration</div><div class="v">${elapsed}</div></div>
-        <div class="m"><div class="l">Files</div><div class="v">${filesCount}</div></div>
-        <div class="m"><div class="l">Size</div><div class="v">${filesSize}</div></div>
-        <div class="m"><div class="l">Tokens in</div><div class="v">${p.tokens.in.toLocaleString()}</div></div>
-        <div class="m"><div class="l">Tokens out</div><div class="v">${p.tokens.out.toLocaleString()}</div></div>
-        <div class="m"><div class="l">Total</div><div class="v">${tokTotal.toLocaleString()}</div></div>
-      </div>
-      ${p.error ? `<div class="handoff-hint" style="background:rgba(248,81,73,.08);border-color:rgba(248,81,73,.3)"><b style="color:var(--er)">❌ Error:</b> ${escapeHtml(p.error)}</div>` : ''}
-      ${filesHTML}
-    `;
+    if(p.files && Object.keys(p.files).length){
+      html += '<details style="margin-top:8px"><summary style="cursor:pointer;font-size:11.5px;color:var(--mu)">📁 View files (' + fileCount + ')</summary>';
+      Object.keys(p.files).forEach(function(path){
+        var content = p.files[path];
+        html += '<details class="f" style="margin-top:5px">';
+        html += '<summary><span>' + esc(path) + '</span><span class="sz">' +
+          (content.length / 1024).toFixed(1) + ' KB</span>';
+        html += '<button type="button" onclick="event.preventDefault();event.stopPropagation();copyFile(\'' +
+          esc(p.id) + '\',\'' + esc(path) + '\')" ' +
+          'style="padding:2px 7px;font-size:10px">📋</button></summary>';
+        html += '<pre>' + esc(content.slice(0, 3000)) +
+          (content.length > 3000 ?
+            '\n…(' + (content.length - 3000) + ' more chars)' : '') + '</pre>';
+        html += '</details>';
+      });
+      html += '</details>';
+    }
+
+    el.innerHTML = html;
     root.appendChild(el);
   });
 }
 
-function escapeHtml(s){
-  return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-}
-function escapeAttr(s){ return escapeHtml(s).replace(/'/g, '&#39;'); }
-
 function copyFile(procId, path){
-  const p = PROCESSES.find(x => x.id === procId);
+  var p = null;
+  for(var i = 0; i < processes.length; i++){
+    if(processes[i].id === procId){ p = processes[i]; break; }
+  }
   if(!p || !p.files || !p.files[path]) return;
-  navigator.clipboard.writeText(p.files[path]).then(() => {
+  navigator.clipboard.writeText(p.files[path]).then(function(){
     say('system', 'Copied: ' + path, 'ok');
   });
 }
 
-function deleteProcess(id){
-  const i = PROCESSES.findIndex(x => x.id === id);
-  if(i >= 0){ PROCESSES.splice(i, 1); saveProcesses(); renderProcesses(); }
-}
-
-/* ═══════════════════════════════════════════════════════════
-   17 · HANDOFF BUNDLE
-   ═══════════════════════════════════════════════════════════ */
-function buildHandoff(p){
-  let out = `# Handoff: ${p.projectName !== 'pending' ? p.projectName : 'untitled project'}\n\n`;
-  out += `**Original task:**\n${p.task}\n\n`;
-  out += `**Configuration:** target=\`${p.target}\`, mode=\`${p.mode}\`, preset=\`${p.preset}\`\n\n`;
-  out += `**Status:** ${p.status} · **Current stage:** ${p.stage}\n\n`;
-  if(p.duration) out += `**Duration:** ${(p.duration / 1000).toFixed(1)}s\n\n`;
-  out += `**Tokens:** ${p.tokens.in.toLocaleString()} in / ${p.tokens.out.toLocaleString()} out\n\n`;
-
-  if(p.materials && p.materials.length){
-    out += `## Materials the user supplied\n`;
-    p.materials.forEach(m => {
-      out += `- ${m.category}: ${m.name} (${formatSize(m.size)}`;
-      if(m.dim) out += `, ${m.dim}`;
-      if(m.dur) out += `, ${m.dur.toFixed(1)}s`;
-      out += `)\n`;
-    });
-    out += '\n';
-  }
-
-  if(p.brief){
-    out += `## Product brief\n\`\`\`json\n${JSON.stringify(p.brief, null, 2)}\n\`\`\`\n\n`;
-  }
-
-  if(p.plan){
-    out += `## Architecture / file plan\n\`\`\`json\n${JSON.stringify(p.plan, null, 2)}\n\`\`\`\n\n`;
-  }
-
-  if(p.stages){
-    out += `## Stage log\n`;
-    ['brief','architect','scaffold','build','compile','review','repair','package'].forEach(s => {
-      const st = p.stages[s];
-      if(!st) return;
-      out += `- **${s}**: ${st.status}`;
-      if(st.duration) out += ` (${(st.duration / 1000).toFixed(1)}s)`;
-      if(st.model) out += ` — ${st.model}`;
-      out += '\n';
-    });
-    out += '\n';
-  }
-
-  if(p.files && Object.keys(p.files).length){
-    out += `## Files generated so far (${Object.keys(p.files).length})\n\n`;
-    for(const [path, content] of Object.entries(p.files)){
-      const ext = path.split('.').pop() || 'txt';
-      out += `### ${path}\n\n\`\`\`${ext}\n${content}\n\`\`\`\n\n`;
-    }
-  }
-
-  if(p.defects && Object.keys(p.defects).length){
-    out += `## Known defects to fix\n\n`;
-    for(const [path, errs] of Object.entries(p.defects)){
-      out += `- **${path}**: ${errs.join('; ')}\n`;
-    }
-    out += '\n';
-  }
-
-  if(p.error) out += `## Error\n${p.error}\n\n`;
-
-  out += `## What to do next\n\n`;
-  if(p.status === 'complete'){
-    out += `The build completed. The user should download the ZIP and deploy.\n`;
-  } else if(p.status === 'failed'){
-    out += `The build failed at stage **${p.stage}**. Pick up from here:\n\n`;
-    if(p.stage === 'brief') out += `1. Produce a product brief for the original task above.\n`;
-    else if(p.stage === 'architect') out += `1. Use the brief above to design the file architecture (path, purpose, exports, deps, size).\n`;
-    else if(p.stage === 'build') out += `1. Complete the missing files in the architecture.\n2. Then compile-check, review, and package.\n`;
-    else out += `1. Continue from stage "${p.stage}" using the files above.\n`;
-  } else {
-    out += `The build is still running at stage **${p.stage}**. Wait, or continue manually with what's above.\n`;
-  }
-  out += `\n---\n*Generated by AgentForge Pro on ${new Date().toISOString()}*\n`;
-  return out;
-}
-
-function copyHandoff(id){
-  const p = PROCESSES.find(x => x.id === id);
-  if(!p) return;
-  const bundle = buildHandoff(p);
-  navigator.clipboard.writeText(bundle).then(() => {
-    say('system', `Handoff bundle copied (${(bundle.length / 1024).toFixed(1)} KB). Paste into ChatGPT/Claude/DeepSeek to continue.`, 'ok');
-    alert('Handoff copied to clipboard. Paste it into any AI to continue the build.');
-  }).catch(e => {
-    // Fallback: open in a textarea
-    const w = window.open('', '_blank');
-    if(w) w.document.write(`<pre style="white-space:pre-wrap;font-family:monospace;padding:20px">${escapeHtml(bundle)}</pre>`);
-  });
-}
-
-function downloadProcZip(id){
-  const p = PROCESSES.find(x => x.id === id);
-  if(!p || !p.files) return;
-  const z = new JSZip();
-  const root = z.folder(p.projectName !== 'pending' ? p.projectName : 'project');
-  Object.entries(p.files).forEach(([path, content]) => root.file(path, content));
-  z.generateAsync({type: 'blob'}).then(blob => {
-    dl(blob, (p.projectName !== 'pending' ? p.projectName : 'project') + '.zip');
-  });
-}
-
-async function resumeProcess(id){
-  const p = PROCESSES.find(x => x.id === id);
-  if(!p || p.status !== 'failed') return;
-  say('system', `Resuming "${p.projectName}" from stage: ${p.stage}`, 'ok');
-  // Restore state
-  document.getElementById('task').value = p.task;
-  target = p.target; mode = p.mode; preset = p.preset;
-  brief = p.brief; plan = p.plan; files = p.files;
-  drawPresets();
-  await run(p);
-}
-
-/* ═══════════════════════════════════════════════════════════
-   18 · PROMPTS
-   ═══════════════════════════════════════════════════════════ */
-const SYS_BRIEF = 'You are a product manager. You turn vague ideas into a crisp, buildable brief. Output ONLY JSON, no prose, no markdown.';
-const SYS_ARCH = 'You are a principal software architect. You design file structures that a junior team could implement without ambiguity. Output ONLY JSON, no prose, no markdown.';
-const SYS_BUILD = 'You are a senior creative engineer writing production WebGL/Three.js code. You never write placeholders, TODOs, stubs, or pseudo-code. Every function is complete. You output ONLY the raw contents of one file — no markdown fences, no explanation.';
-const SYS_REVIEW = 'You are a staff engineer doing a focused code review. Report only concrete, verifiable defects with exact fixes. Output ONLY JSON.';
-
-function archPrompt(b, t, md, pr){
-  const feats = PRESETS[pr]?.features || [];
-  const rules = {
-    single: `TARGET: single-file 3D website.
-- Hand-written files: index.html, styles.css, app.js (exactly these three).
-- scene-infra.js, scroll-rig.js, physics.js, tokens.css, README are auto-generated — DO NOT list them.
-- index.html: semantic markup, links ./tokens.css, ./styles.css, <script type="module" src="./app.js">.
-- app.js: imports three from https://esm.sh/three@0.160.0 and infrastructure from ./scene-infra.js. ONE self-contained module.
-- Must run by double-clicking index.html. No build step.`,
-    vite: `TARGET: React 18 + Three Fiber + Vite + TypeScript.
-- Hand-written files: src/App.tsx, src/index.css, src/components/*.tsx, src/scenes/*.tsx, src/hooks/*.ts.
-- package.json, vite.config.ts, tsconfig, index.html, src/main.tsx, src/scene/PostFX.tsx, src/scene/Particles.tsx, src/scene/ScrollRig.tsx, src/shaders/noise.ts are auto-generated — DO NOT list them.
-- src/main.tsx imports './App' and '../tokens.css' — you must provide both.
-- Use React Three Fiber Canvas + drei + postprocessing.`,
-    android: `TARGET: Android, Kotlin + Jetpack Compose.
-- Hand-written files: app/src/main/java/com/example/app/MainActivity.kt, ui/theme/Theme.kt, ui/screens/*.kt, ui/components/*.kt, data/*.kt, res/values/strings.xml.
-- Gradle files, manifest, themes.xml are auto-generated — DO NOT list them.
-- MainActivity.kt package com.example.app and setContent { AppTheme { ... } }.
-- Use only Compose BOM + material3 + activity-compose APIs.`
-  }[t];
-  const featBlock = feats.length
-    ? `REQUIRED SCENE FEATURES:\n${feats.map(x => '- ' + x).join('\n')}`
-    : '';
-  return `Design the file structure for this product.
-
-BRIEF:
-${JSON.stringify(b).slice(0, 2200)}
-
-${rules}
-${featBlock}
-
-QUALITY: ${md} (${md === 'show' ? 'Astra-grade — 5-9 files, XL scenes, shaders, particles, post-processing' : 'professional'})
-
-Return ONLY JSON:
-{"projectName": "kebab-case", "stack": "one line", "summary": "one line",
- "files": [{"path": "", "kind": "markup|style|logic|component|scene|shader",
-   "desc": "exactly what this file must contain, including which complexity features it implements",
-   "exports": ["symbol names this file exposes"],
-   "deps": ["paths of files it imports"],
-   "size": "S|M|L|XL"}],
- "acceptance": ["3-5 checks the finished app must satisfy"]}
-
-Constraints: 3-9 files. No config/infra files (auto-generated). Every file must be imported or be an entry point.
-Dependencies must reference paths that exist in this list.`;
-}
-
-function buildPrompt(b, pl, f, contracts, t, md, pr){
-  const tgt = {
-    single: 'Single HTML site. app.js may import three from absolute esm.sh URLs only. Import infrastructure from ./scene-infra.js. No other relative imports.',
-    vite: 'React+TS+Vite. Absolute imports only from react / three / @react-three/fiber / @react-three/drei / @react-three/postprocessing / gsap.',
-    android: 'Kotlin + Compose, package com.example.app.'
-  }[t];
-  const feats = PRESETS[pr]?.features || [];
-  const featBlock = feats.length
-    ? `REQUIRED COMPLEXITY FEATURES (must be visibly present in the final scene):\n${feats.map(x => '- ' + x).join('\n')}`
-    : '';
-  return `PROJECT: ${pl.projectName} — ${pl.summary || ''}
-STACK: ${pl.stack || ''}
-TARGET: ${tgt}
-QUALITY: ${md === 'show' ? 'Astra-grade — this will be compared to Fable 5 / Astra demos. Rich, cinematic, heavy interaction.' : md === 'pro' ? 'Professional production quality' : 'Working prototype'}
-${featBlock}
-
-DESIGN SYSTEM (use CSS variables from tokens.css, never hardcode hex):
-${JSON.stringify(b.design || {}).slice(0, 500)}
-
-BRIEF:
-${JSON.stringify({pages: b.pages, features: b.features, dataModel: b.dataModel}).slice(0, 1800)}
-
-ACCEPTANCE:
-${(b.acceptance || []).map((a, i) => `${i+1}. ${a}`).join('\n')}
-
-FILE: ${f.path}
-PURPOSE: ${f.desc}
-MUST EXPORT: ${(f.exports || []).join(', ') || '—'}
-IMPORTS ALLOWED: ${(f.deps || []).join(', ') || 'none'}
-
-SIBLING CONTRACTS (names only — do not re-declare):
-${contracts.slice(0, 1800)}
-
-RULES:
-- Write the COMPLETE file. No ellipses, no "rest of code", no TODO, no stub functions.
-- Every function is fully implemented and actually called.
-- No unused imports, no unused variables, no dead code.
-- Handle loading, error, and empty states if this file owns UI.
-- Accessible: real buttons, alt text, aria labels, keyboard handlers, visible focus.
-- Responsive: works at 375px and 1440px.
-- Output ONLY the file content.`;
-}
-
-/* ═══════════════════════════════════════════════════════════
-   19 · PIPELINE
-   ═══════════════════════════════════════════════════════════ */
-async function run(resumeProc=null){
-  let task, fromStage = 'brief';
-  if(resumeProc){
-    task = resumeProc.task;
-    target = resumeProc.target;
-    mode = resumeProc.mode;
-    preset = resumeProc.preset;
-    brief = resumeProc.brief;
-    plan = resumeProc.plan;
-    files = resumeProc.files;
-    if(brief) fromStage = 'architect';
-    if(plan) fromStage = 'build';
-    if(files && plan && plan.files && plan.files.every(f => files[f.path])) fromStage = 'compile';
-    CURRENT_PROC = resumeProc;
-    CURRENT_PROC.status = 'running';
-    CURRENT_PROC.error = null;
-    CURRENT_PROC.stage = fromStage;
-  } else {
-    task = document.getElementById('task').value.trim();
-    if(!task) return say('system', 'Write what you want built first.', 'er');
-    if(!Object.keys(keys).length) return say('system', 'Add at least one key.', 'er');
-    target = document.querySelector('input[name=tgt]:checked').value;
-    mode = document.querySelector('input[name=mode]:checked').value;
-    brief = null; plan = null; files = null;
-    newProcess(task, target, mode, preset);
-    document.getElementById('out').classList.add('hide');
-    chatEl.innerHTML = '';
-    drawStages(); prog(0, ''); setStat('running', 'rn');
-    say('user', task);
-    if(MATERIALS.length) say('system', `📎 ${MATERIALS.length} materials attached (${MATERIALS.map(m=>m.name).slice(0,3).join(', ')}${MATERIALS.length>3?'…':''})`, 'ok');
-  }
-
-  document.getElementById('go').disabled = true;
-
-  try{
-    /* ── BRIEF ── */
-    if(fromStage === 'brief'){
-      stg('brief', 'rn'); procStageStart('brief'); prog(5, 'Brief…');
-      const b = await callRole('planner', SYS_BRIEF,
-`Turn this request into a buildable product brief.
-Request: ${task}${materialsContext()}
-Return JSON: {"appName": "", "tagline": "", "audience": "",
-"pages": [{"name": "", "purpose": "", "sections": [""]}],
-"features": [""],
-"dataModel": [{"entity": "", "fields": [""]}],
-"design": {"bg": "#hex", "surface": "#hex", "primary": "#hex", "accent": "#hex",
-  "text": "#hex", "muted": "#hex", "radius": "12px",
-  "font": "Inter,system-ui,sans-serif", "mood": ""},
-"acceptance": ["observable, testable statement", ""]}
-3-6 pages, 5-9 features, 4-7 criteria. Specific to THIS product.`, 1200, 'Briefing…');
-      brief = jparse(b.text);
-      say(b.prov, `📝 ${brief.appName} — ${brief.tagline}\n${brief.pages.length} pages · ${brief.features.length} features`, 'ok');
-      stg('brief', 'ok'); procStageEnd('brief', 'ok', b.prov);
-    } else { stg('brief', 'ok'); }
-
-    /* ── ARCHITECTURE ── */
-    if(fromStage === 'brief' || fromStage === 'architect'){
-      stg('architect', 'rn'); procStageStart('architect'); prog(12, 'Architecture…');
-      const arch = await callRole('planner', SYS_ARCH, archPrompt(brief, target, mode, preset), 3000, 'Architecting…');
-      plan = jparse(arch.text);
-      if(!plan.files || !plan.files.length) throw new Error('no files');
-      say(arch.prov, `🏗 ${plan.projectName} · ${plan.files.length} hand-written files · ${plan.stack || ''}`, 'ok');
-      plan.files.forEach(f => say(arch.prov, `   • ${f.path} (${f.size || 'M'}) — ${(f.desc || '').slice(0, 80)}`, 'mu'));
-      stg('architect', 'ok'); procStageEnd('architect', 'ok', arch.prov);
-    } else { stg('architect', 'ok'); }
-
-    /* ── SCAFFOLD + INFRA ── */
-    stg('scaffold', 'rn'); procStageStart('scaffold'); prog(18, 'Scaffolding + 3D infrastructure…');
-    const base = {...baseScaffold(target, brief, plan), ...complexInfra(target, preset)};
-    say('system', `Generated ${Object.keys(base).length} boilerplate/infra files at zero token cost (gradle, vite, postfx, particles, scroll-rig, shaders).`, 'ok');
-    stg('scaffold', 'ok'); procStageEnd('scaffold', 'ok');
-
-    /* ── BUILD ── */
-    if(fromStage === 'brief' || fromStage === 'architect' || fromStage === 'build'){
-      stg('build', 'rn'); procStageStart('build'); prog(22, 'Building…');
-      const out = files ? {...base, ...files} : {...base};
-      const W = waves(plan.files);
-      const contracts = plan.files.map(f => `${f.path}: ${(f.exports || []).join(', ') || '—'}`).join('\n');
-      const materialNote = MATERIALS.length
-        ? `\n\nMATERIALS AVAILABLE (reference by path in HTML, e.g. ./assets/${MATERIALS[0].name}):\n` +
-          MATERIALS.map(m => `- ${m.category}: ${m.name}`).join('\n')
-        : '';
-      let done = 0;
-      for(const w of W){
-        await pool(w, 3, async path => {
-          if(out[path]){ done++; return; } // already built (resume)
-          const f = plan.files.find(x => x.path === path);
-          const tok = {S: 1800, M: 3400, L: 5200, XL: 7200}[f.size || 'M'];
-          try{
-            const r = await callRole('builder', SYS_BUILD,
-              buildPrompt(brief, plan, f, contracts, target, mode, preset) + materialNote, tok,
-              `writing ${path}…`);
-            out[path] = defence(r.text);
-          }catch(e){
-            out[path] = `/* generation failed: ${e.message} */`;
-            say('system', `failed ${path}: ${e.message}`, 'er');
-          }
-          done++;
-          prog(22 + Math.round(done / plan.files.length * 33), `Built ${done}/${plan.files.length}`);
-        });
-        say('system', `wave complete (${w.length})`, 'mu');
-      }
-      files = out;
-      stg('build', 'ok'); procStageEnd('build', 'ok');
-    } else { stg('build', 'ok'); files = {...base, ...files}; }
-
-    /* ── COMPILE GATE ── */
-    stg('compile', 'rn'); procStageStart('compile'); prog(58, 'Compiling…');
-    await loadTS();
-    const defects = {};
-    for(const [p, c] of Object.entries(files)){
-      const e = await compileCheck(p, c);
-      if(e.length) defects[p] = e;
-    }
-    const bad = Object.keys(defects);
-    if(bad.length){
-      say('system', `Compiler gate: ${bad.length} broken file(s):`, 'er');
-      bad.forEach(p => say('system', `   ${p} → ${defects[p][0]}`, 'er'));
-    } else {
-      say('system', '✓ Compiler gate: all files parse, no placeholders.', 'ok');
-    }
-    stg('compile', bad.length ? 'er' : 'ok');
-    procStageEnd('compile', bad.length ? 'er' : 'ok');
-
-    /* ── REVIEW ── */
-    if(mode !== 'draft'){
-      stg('review', 'rn'); procStageStart('review'); prog(64, 'Staff review…');
-      try{
-        const digest = Object.entries(files).filter(([p]) => !base[p])
-          .map(([p, c]) => `### ${p}\n${c.slice(0, 300).replace(/\s+/g, ' ')}…`).join('\n');
-        const rv = await callRole('reviewer', SYS_REVIEW,
-`Project: ${plan.projectName}
-Target: ${target}
-Preset: ${preset}
-Required features: ${(PRESETS[preset]?.features || []).join(', ')}
-Compile errors: ${JSON.stringify(defects)}
-
-Digest:
-${digest.slice(0, 9500)}
-
-Find highest-impact defects: missing imports/exports, broken hook usage, features from the required list not implemented,
-a11y failures, layout overflow, logic that cannot satisfy acceptance.
-JSON: {"verdict": "PASS"|"FIX", "defects": [{"path": "", "issue": "", "fix": "one-sentence instruction"}]}
-Max 8. Only real ones.`, 2400, 'Reviewing…');
-        const rev = jparse(rv.text);
-        const list = (rev.defects || []).slice(0, 8);
-        if(list.length){
-          say(rv.prov, `🔎 ${list.length} defect(s):`, 'ok');
-          list.forEach(d => say(rv.prov, `   ${d.path} — ${d.issue}`, 'mu'));
-          list.forEach(d => { (defects[d.path] = defects[d.path] || []).push(d.fix); });
-        } else {
-          say(rv.prov, '✓ Review clean.', 'ok');
-        }
-        stg('review', 'ok'); procStageEnd('review', 'ok', rv.prov);
-      }catch(e){
-        say('system', 'Review skipped: ' + e.message, 'er');
-        stg('review', 'er'); procStageEnd('review', 'er');
-      }
-    } else {
-      stg('review', 'ok'); procStageEnd('review', 'ok');
-    }
-
-    /* ── REPAIR ── */
-    stg('repair', 'rn'); procStageStart('repair'); prog(74, 'Repairing…');
-    const toFix = Object.keys(defects); let fixed = 0;
-    const passes = mode === 'show' ? 2 : 1;
-    for(let pass = 0; pass < passes && toFix.length; pass++){
-      await pool(toFix, 2, async p => {
-        if(!files[p]) return;
-        try{
-          const r = await callRole('fixer', SYS_BUILD,
-`Fix this file. Apply every listed problem. Keep everything else identical. Output ONLY the full corrected file.
-
-FILE: ${p}
-PROBLEMS:
-${defects[p].map((x, i) => `${i+1}. ${x}`).join('\n')}
-
-CURRENT CONTENT:
-${files[p].slice(0, 16000)}`, 5400, `patching ${p}…`);
-          const next = defence(r.text);
-          const errs = await compileCheck(p, next);
-          if(errs.length === 0){
-            files[p] = next; fixed++;
-            say(r.prov, `🩹 ${p} repaired`, 'ok');
-          } else {
-            say(r.prov, `✗ ${p} still broken: ${errs[0]}`, 'er');
-          }
-        }catch(e){
-          say('system', `repair failed ${p}: ${e.message}`, 'er');
-        }
-      });
+function deleteProc(id){
+  for(var i = 0; i < processes.length; i++){
+    if(processes[i].id === id){
+      processes.splice(i, 1);
       break;
     }
-    if(toFix.length) say('system', `Repaired ${fixed}/${toFix.length}.`, 'ok');
-    else say('system', 'Nothing to repair.', 'ok');
-    stg('repair', 'ok'); procStageEnd('repair', 'ok');
-
-    /* ── PACKAGE ── */
-    stg('package', 'rn'); procStageStart('package'); prog(92, 'Packaging…');
-    CURRENT_PROC.defects = defects;
-    CURRENT_PROC.projectName = plan.projectName;
-    render();
-    document.getElementById('out').classList.remove('hide');
-    const hasHTML = Object.keys(files).some(p => p.endsWith('.html'));
-    document.getElementById('bh').style.display = hasHTML ? '' : 'none';
-    document.getElementById('bp').style.display = hasHTML ? '' : 'none';
-    prog(100, 'Done'); setStat('complete', 'ok');
-    say('system', `✅ ${Object.keys(files).length} files · ${(JSON.stringify(files).length / 1024).toFixed(1)} KB`, 'ok');
-    stg('package', 'ok'); procStageEnd('package', 'ok');
-    procDone('complete');
-
-    // Stats grid
-    document.getElementById('stats').innerHTML = `
-      <div class="stat-card"><div class="v">${Object.keys(files).length}</div><div class="l">Files</div></div>
-      <div class="stat-card"><div class="v">${(JSON.stringify(files).length / 1024).toFixed(1)} KB</div><div class="l">Total size</div></div>
-      <div class="stat-card"><div class="v">${bad.length}</div><div class="l">Defects found</div></div>
-      <div class="stat-card"><div class="v">${fixed}</div><div class="l">Defects fixed</div></div>`;
-
-  }catch(e){
-    say('system', '❌ ' + e.message, 'er');
-    setStat('failed', 'er');
-    procDone('failed', e.message);
-  }finally{
-    document.getElementById('go').disabled = false;
   }
+  renderProcesses();
+  saveProcesses();
 }
 
-/* ═══════════════════════════════════════════════════════════
-   20 · OUTPUT
-   ═══════════════════════════════════════════════════════════ */
-function render(){
-  const root = document.getElementById('fl'); root.innerHTML = '';
-  Object.entries(files).forEach(([p, c]) => {
-    const d = document.createElement('details'); d.className = 'f';
-    const s = document.createElement('summary');
-    s.innerHTML = `<span class="p">${p}</span><span class="sz">${(c.length / 1024).toFixed(1)} KB</span>`;
-    const pre = document.createElement('pre'); pre.textContent = c;
-    d.append(s, pre); root.appendChild(d);
-  });
-}
-function htmlFile(){
-  if(!files) return null;
-  if(files['index.html']) return files['index.html'];
-  for(const [p, c] of Object.entries(files)) if(p.endsWith('.html')) return c;
-  return null;
-}
-function inlineHTML(){
-  let h = htmlFile(); if(!h) return null;
-  if(files['tokens.css']) h = h.replace(/<link[^>]*href=["']\.?\/?tokens\.css["'][^>]*>/i, `<style>\n${files['tokens.css']}\n</style>`);
-  if(files['styles.css']) h = h.replace(/<link[^>]*href=["']\.?\/?styles\.css["'][^>]*>/i, `<style>\n${files['styles.css']}\n</style>`);
-  if(files['scene-infra.js']) h = h.replace(/<script[^>]*src=["']\.?\/?scene-infra\.js["'][^>]*>\s*<\/script>/i, `<script type="module">\n${files['scene-infra.js']}\n</script>`);
-  if(files['scroll-rig.js']) h = h.replace(/<script[^>]*src=["']\.?\/?scroll-rig\.js["'][^>]*>\s*<\/script>/i, `<script type="module">\n${files['scroll-rig.js']}\n</script>`);
-  if(files['physics.js']) h = h.replace(/<script[^>]*src=["']\.?\/?physics\.js["'][^>]*>\s*<\/script>/i, `<script type="module">\n${files['physics.js']}\n</script>`);
-  if(files['app.js']) h = h.replace(/<script[^>]*src=["']\.?\/?app\.js["'][^>]*>\s*<\/script>/i, `<script type="module">\n${files['app.js']}\n</script>`);
-  return h;
-}
-async function zipIt(){
-  const z = new JSZip(); const root = z.folder(plan.projectName || 'app');
-  Object.entries(files).forEach(([p, c]) => root.file(p, c));
-  const blob = await z.generateAsync({type: 'blob'});
-  dl(blob, (plan.projectName || 'app') + '.zip');
-  say('system', 'ZIP downloaded.', 'ok');
-}
-function htmlIt(){
-  const h = inlineHTML(); if(!h) return say('system', 'No HTML.', 'er');
-  dl(new Blob([h], {type: 'text/html'}), (plan.projectName || 'app') + '.html');
-  say('system', 'HTML downloaded — double-click it.', 'ok');
-}
-function prevIt(){
-  const h = inlineHTML(); if(!h) return;
-  window.open(URL.createObjectURL(new Blob([h], {type: 'text/html'})), '_blank');
-}
-function copyAll(){
-  const txt = Object.entries(files).map(([p, c]) => `/* ===== ${p} ===== */\n${c}`).join('\n\n');
-  navigator.clipboard.writeText(txt).then(() => say('system', 'Copied.', 'ok'));
-}
-function dl(blob, name){
-  const u = URL.createObjectURL(blob), a = document.createElement('a');
-  a.href = u; a.download = name; a.click(); URL.revokeObjectURL(u);
-}
-
-/* ═══════════════════════════════════════════════════════════
-   21 · HISTORY
-   ═══════════════════════════════════════════════════════════ */
-function saveBuild(){
-  if(!files || !plan) return;
-  const hist = JSON.parse(localStorage.getItem('af4-hist') || '[]');
-  hist.unshift({
-    id: 'h-' + Date.now(),
-    projectName: plan.projectName,
-    task: document.getElementById('task').value.trim(),
-    target, mode, preset,
-    timestamp: Date.now(),
-    files: Object.fromEntries(Object.entries(files).map(([k, v]) =>
-      [k, v.length > 60000 ? v.slice(0, 60000) + '\n/* truncated */' : v]))
-  });
-  hist.splice(10); // keep 10
-  localStorage.setItem('af4-hist', JSON.stringify(hist));
-  say('system', 'Saved to history.', 'ok');
-  loadHistory();
-}
-function loadHistory(){
-  const root = document.getElementById('histList');
-  if(!root) return;
+function saveProcesses(){
   try{
-    const hist = JSON.parse(localStorage.getItem('af4-hist') || '[]');
-    if(!hist.length){
-      root.innerHTML = '<div class="empty">No saved builds yet.</div>';
-      return;
-    }
-    root.innerHTML = '';
-    hist.forEach(h => {
-      const el = document.createElement('div');
-      el.className = 'proc-item';
-      el.innerHTML = `
-        <div class="proc-head">
-          <div>
-            <div class="name">${escapeHtml(h.projectName)} <span class="badge">${escapeHtml(h.target)}</span></div>
-            <div class="task">${escapeHtml(h.task.slice(0, 150))}${h.task.length > 150 ? '…' : ''}</div>
-          </div>
-          <div class="actions">
-            <button class="gh sm" onclick="loadBuildFromHistory('${escapeAttr(h.id)}')">📂 Load</button>
-            <button class="gh sm" onclick="deleteHistory('${escapeAttr(h.id)}')">✕</button>
-          </div>
-        </div>
-        <div class="hint">${new Date(h.timestamp).toLocaleString()} · ${Object.keys(h.files || {}).length} files</div>`;
-      root.appendChild(el);
+    var data = processes.slice(0, 5).map(function(p){
+      var copy = {};
+      Object.keys(p).forEach(function(k){ copy[k] = p[k]; });
+      if(copy.files){
+        var f2 = {};
+        Object.keys(copy.files).forEach(function(k){
+          var v = copy.files[k];
+          f2[k] = v.length > 50000 ? v.slice(0, 50000) + '\n/* truncated */' : v;
+        });
+        copy.files = f2;
+      }
+      return copy;
     });
-  }catch(e){}
-}
-function loadBuildFromHistory(id){
-  const hist = JSON.parse(localStorage.getItem('af4-hist') || '[]');
-  const h = hist.find(x => x.id === id);
-  if(!h) return;
-  document.getElementById('task').value = h.task;
-  target = h.target; mode = h.mode; preset = h.preset;
-  files = h.files;
-  plan = {projectName: h.projectName, files: []};
-  brief = null;
-  document.querySelector(`input[name="tgt"][value="${h.target}"]`).checked = true;
-  document.querySelector(`input[name="mode"][value="${h.mode}"]`).checked = true;
-  drawPresets();
-  render();
-  document.getElementById('out').classList.remove('hide');
-  switchTab('build');
-  say('system', `Loaded "${h.projectName}" from history.`, 'ok');
-}
-function deleteHistory(id){
-  const hist = JSON.parse(localStorage.getItem('af4-hist') || '[]');
-  const i = hist.findIndex(x => x.id === id);
-  if(i >= 0){ hist.splice(i, 1); localStorage.setItem('af4-hist', JSON.stringify(hist)); }
-  loadHistory();
-}
-function clearHistory(){
-  if(!confirm('Clear all saved builds?')) return;
-  localStorage.removeItem('af4-hist');
-  loadHistory();
-}
-
-/* ═══════════════════════════════════════════════════════════
-   22 · GITHUB PUSH
-   ═══════════════════════════════════════════════════════════ */
-async function push(){
-  if(!files) return;
-  const tok = document.getElementById('gt').value.trim();
-  const repo = document.getElementById('gr').value.trim() || plan.projectName || 'agentforge-app';
-  if(!tok) return say('system', 'Enter a GitHub token.', 'er');
-  setStat('pushing', 'rn');
-  const H = {'Authorization': 'Bearer ' + tok, 'Accept': 'application/vnd.github+json',
-    'Content-Type': 'application/json'};
-  try{
-    const me = await (await fetch('https://api.github.com/user', {headers: H})).json();
-    const owner = me.login;
-    await fetch('https://api.github.com/user/repos', {method: 'POST', headers: H,
-      body: JSON.stringify({name: repo, private: false, auto_init: true})});
-    let sha;
-    for(let i = 0; i < 6; i++){
-      const r = await fetch(`https://api.github.com/repos/${owner}/${repo}/git/ref/heads/main`, {headers: H});
-      if(r.ok){ sha = (await r.json()).object.sha; break; }
-      await new Promise(x => setTimeout(x, 1500));
-    }
-    if(!sha) throw new Error('repo not ready');
-    const tree = [];
-    for(const [p, c] of Object.entries(files)){
-      const b = await fetch(`https://api.github.com/repos/${owner}/${repo}/git/blobs`,
-        {method: 'POST', headers: H, body: JSON.stringify({content: c, encoding: 'utf-8'})});
-      tree.push({path: p, mode: '100644', type: 'blob', sha: (await b.json()).sha});
-    }
-    const t = await (await fetch(`https://api.github.com/repos/${owner}/${repo}/git/trees`,
-      {method: 'POST', headers: H, body: JSON.stringify({base_tree: sha, tree})})).json();
-    const cm = await (await fetch(`https://api.github.com/repos/${owner}/${repo}/git/commits`,
-      {method: 'POST', headers: H, body: JSON.stringify({message: 'AgentForge Pro build', tree: t.sha, parents: [sha]})})).json();
-    await fetch(`https://api.github.com/repos/${owner}/${repo}/git/refs/heads/main`,
-      {method: 'PATCH', headers: H, body: JSON.stringify({sha: cm.sha})});
-    say('system', `✅ https://github.com/${owner}/${repo}`, 'ok');
-    say('system', target === 'android' ? 'Actions → debug-apk in ~2 min.'
-      : target === 'vite' ? 'Settings → Pages → Source: GitHub Actions.' : 'Open repo root index.html.', 'mu');
-    setStat('pushed', 'ok');
+    localStorage.setItem('af-procs', JSON.stringify(data));
   }catch(e){
-    say('system', 'Push failed: ' + e.message, 'er');
-    setStat('failed', 'er');
+    console.warn('Save failed:', e.message);
   }
 }
 
+function loadProcesses(){
+  try{
+    var data = JSON.parse(localStorage.getItem('af-procs') || '[]');
+    processes = data;
+  }catch(e){
+    processes = [];
+  }
+}
+
+async function downloadProcZip(procId){
+  var p = null;
+  for(var i = 0; i < processes.length; i++){
+    if(processes[i].id === procId){ p = processes[i]; break; }
+  }
+  if(!p || !p.files) return;
+  var z = new JSZip();
+  var root = z.folder(p.projectName || 'project');
+  Object.keys(p.files).forEach(function(path){
+    root.file(path, p.files[path]);
+  });
+  var blob = await z.generateAsync({type: 'blob'});
+  downloadBlob(blob, (p.projectName || 'project') + '.zip');
+}
+
 /* ═══════════════════════════════════════════════════════════
-   23 · BOOT
+   HANDOFF BUNDLE
    ═══════════════════════════════════════════════════════════ */
-boot();
+function copyHandoff(procId){
+  var p = null;
+  for(var i = 0; i < processes.length; i++){
+    if(processes[i].id === procId){ p = processes[i]; break; }
+  }
+  if(!p) return;
+
+  var out = '# Handoff: ' + p.projectName + '\n\n';
+  out += '**Task:**\n' + p.task + '\n\n';
+  out += '**Config:** target=' + p.target + ', status=' + p.status +
+    ', stage=' + p.stage + '\n\n';
+
+  if(p.brief){
+    out += '## Brief\n```json\n' + JSON.stringify(p.brief, null, 2) + '\n```\n\n';
+  }
+  if(p.plan){
+    out += '## Plan\n```json\n' + JSON.stringify(p.plan, null, 2) + '\n```\n\n';
+  }
+  if(p.files){
+    out += '## Files (' + Object.keys(p.files).length + ')\n\n';
+    Object.keys(p.files).forEach(function(path){
+      var ext = path.split('.').pop() || 'txt';
+      out += '### ' + path + '\n\n```' + ext + '\n' + p.files[path] + '\n```\n\n';
+    });
+  }
+  if(p.error){
+    out += '## Error\n' + p.error + '\n\n';
+  }
+  out += '## Continue\n';
+  if(p.status === 'complete'){
+    out += 'The build is complete. Review and deploy the files above.\n';
+  } else if(p.status === 'failed'){
+    out += 'The build failed at stage "' + p.stage +
+      '". Pick up from that stage using the brief, plan, and files above.\n';
+  } else {
+    out += 'The build is running at stage "' + p.stage + '".\n';
+  }
+
+  navigator.clipboard.writeText(out).then(function(){
+    alert('Handoff copied (' + (out.length / 1024).toFixed(1) +
+      ' KB). Paste into any AI to continue the build.');
+  }).catch(function(e){
+    var w = window.open('', '_blank');
+    if(w){
+      w.document.write('<pre style="white-space:pre-wrap;font-family:monospace;padding:20px">' +
+        esc(out) + '</pre>');
+    }
+  });
+}
+
+/* ═══════════════════════════════════════════════════════════
+   BOOT
+   ═══════════════════════════════════════════════════════════ */
+function boot(){
+  loadKeys();
+  loadProcesses();
+  renderProcesses();
+
+  document.querySelectorAll('input[name="tgt"]').forEach(function(r){
+    r.onchange = function(){ target = r.value; };
+  });
+}
+
+try{
+  boot();
+  console.log('✓ AgentForge loaded OK');
+}catch(e){
+  console.error('Boot error:', e);
+  var errDiv = document.createElement('div');
+  errDiv.style.cssText = 'background:#f85149;color:#fff;padding:20px;' +
+    'font-family:monospace;font-size:14px;position:fixed;top:0;left:0;' +
+    'right:0;z-index:9999';
+  errDiv.textContent = '⚠ Load error: ' + e.message;
+  document.body.insertBefore(errDiv, document.body.firstChild);
+}
 </script>
+
 </body>
 </html>
